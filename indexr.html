@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Sécurité : cette règle interdit au navigateur TOUT envoi réseau depuis cette page
+     (pas de fetch, pas de formulaire, pas d'image distante, pas de police externe).
+     Tes données ne peuvent physiquement pas quitter ton appareil. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="description" content="Rembobine : ta rétrospective Instagram de l'année, calculée dans ton navigateur. Aucune donnée envoyée, aucune donnée stockée.">
+<meta name="theme-color" content="#14091f">
+<title>Rembobine · ton année Instagram</title>
+<style>
+/* VOICE  : complice, éditorial, un peu littéraire — on raconte l'année comme une face B.
+   IDEA   : une cassette audio qu'on rembobine ; chaque diapo est une « piste » de l'année.
+   PICTURE: cassette animée en accueil ; diapos plein écran façon story, aplats de couleur vive.
+   COLOUR : encre #14091f, crème #fff3e3 ; accents rose #ff2e7e, orange #ff7a1a, bleu #2b50ff, citron #c8f53a.
+   TYPE   : sans très grasse pour les chiffres, serif italique pour la voix narrative. */
+:root{--ink:#14091f;--ink2:#2a1d3a;--cream:#fff3e3;--pink:#ff2e7e;--orange:#ff7a1a;--blue:#2b50ff;--lime:#c8f53a;--teal:#06302f;--sun:#ffd23f;--red:#ff4a2e;
+--disp:"Avenir Next","Segoe UI Variable Display","Segoe UI","Helvetica Neue",Helvetica,system-ui,sans-serif;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--cream);color:var(--ink);font:16px/1.55 var(--disp);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+.view{display:none;min-height:100%}
+.view.on{display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.7em 1.4em;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--cream);font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(20,9,31,.18)}
+.btn:focus-visible,.yr:focus-visible,.drop:focus-within{outline:3px solid var(--blue);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn.small{min-height:40px;padding:.45em 1em;font-size:14px}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400}
+.muted{opacity:.72}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em;background:none;border:0;cursor:pointer;padding:0}
+.brand svg{width:38px;height:26px}
+.toplinks{display:flex;gap:8px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<!-- ============ ACCUEIL ============ -->
+<style>
+#v-home{background:var(--cream)}
+.hero{padding:clamp(18px,4vw,48px) 0 clamp(36px,6vw,72px);text-align:center}
+.hero h1{font-size:clamp(44px,8.4vw,108px);line-height:.95;letter-spacing:-.045em;font-weight:900;margin:.15em 0 .2em;text-wrap:balance}
+.hero h1 em{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+.hero p.lead{font-size:clamp(17px,2vw,21px);max-width:40ch;margin:0 auto 1.4em;text-wrap:balance}
+.tape{width:min(560px,92%);margin:6px auto 26px;display:block;filter:drop-shadow(0 22px 30px rgba(20,9,31,.25))}
+.tape .reel{transform-box:fill-box;transform-origin:center;animation:spin 2.4s linear infinite reverse}
+.tape .wind-a{animation:windA 7s ease-in-out infinite alternate}
+.tape .wind-b{animation:windB 7s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes windA{from{r:40px}to{r:25px}}
+@keyframes windB{from{r:25px}to{r:40px}}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.promise{background:var(--ink);color:var(--cream);padding:clamp(32px,5vw,64px) 0}
+.promise h2{font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.03em;margin:0 0 .8em;text-wrap:balance}
+.promise .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px}
+.promise .c{border-top:3px solid var(--lime);padding-top:14px}
+.promise .c b{display:block;font-size:19px;margin-bottom:4px}
+.promise .c p{margin:0;opacity:.82}
+.foot{padding:26px 0 40px;font-size:14px;opacity:.7;text-align:center}
+</style>
+<section id="v-home" class="view on">
+  <div class="wrap">
+    <div class="top">
+      <button class="brand" data-go="v-home" aria-label="Accueil"><svg viewBox="0 0 38 26"><rect x="1" y="1" width="36" height="24" rx="4" fill="#14091f"/><rect x="5" y="5" width="28" height="9" rx="2" fill="#ff7a1a"/><circle cx="12" cy="17.5" r="3.4" fill="#fff3e3"/><circle cx="26" cy="17.5" r="3.4" fill="#fff3e3"/></svg>Rembobine</button>
+      <nav class="toplinks"><button class="btn ghost small" data-go="v-privacy">Confidentialité</button></nav>
+    </div>
+    <div class="hero">
+      <p class="serif" style="font-size:20px;margin:0">face A · ton année</p>
+      <h1>Ton année Instagram, <em>rembobinée.</em></h1>
+      <p class="lead">Temps passé, heure de pointe, podium de tes créateurs, tes conversations les plus folles… Tout est calculé dans ton navigateur, rien n'en sort.</p>
+      <svg class="tape" viewBox="0 0 400 262" role="img" aria-label="Une cassette audio qui se rembobine">
+        <rect x="8" y="8" width="384" height="246" rx="22" fill="#14091f"/>
+        <rect x="8" y="8" width="384" height="246" rx="22" fill="none" stroke="#2a1d3a" stroke-width="4"/>
+        <circle cx="26" cy="26" r="5" fill="#2a1d3a"/><circle cx="374" cy="26" r="5" fill="#2a1d3a"/><circle cx="26" cy="236" r="5" fill="#2a1d3a"/><circle cx="374" cy="236" r="5" fill="#2a1d3a"/>
+        <rect x="40" y="30" width="320" height="140" rx="12" fill="#fff3e3"/>
+        <rect x="40" y="132" width="320" height="13" fill="#ff7a1a"/><rect x="40" y="145" width="320" height="13" fill="#ff2e7e"/>
+        <text x="58" y="60" font-family="Iowan Old Style,Palatino,Georgia,serif" font-style="italic" font-size="21" fill="#14091f">Face A — mon année</text>
+        <line x1="58" y1="70" x2="342" y2="70" stroke="#14091f" stroke-opacity=".25" stroke-width="1.5"/>
+        <rect x="104" y="76" width="192" height="52" rx="26" fill="#2a1d3a"/>
+        <circle class="wind-a" cx="150" cy="102" r="40" fill="#5b3a1f" clip-path="url(#win)"/>
+        <circle class="wind-b" cx="250" cy="102" r="25" fill="#5b3a1f" clip-path="url(#win)"/>
+        <clipPath id="win"><rect x="104" y="76" width="192" height="52" rx="26"/></clipPath>
+        <g class="reel"><circle cx="150" cy="102" r="17" fill="#fff3e3"/><g fill="#14091f"><rect x="147" y="86" width="6" height="8" rx="1"/><rect x="147" y="110" width="6" height="8" rx="1"/><rect x="134" y="99" width="8" height="6" rx="1"/><rect x="158" y="99" width="8" height="6" rx="1"/></g><circle cx="150" cy="102" r="5" fill="#14091f"/></g>
+        <g class="reel"><circle cx="250" cy="102" r="17" fill="#fff3e3"/><g fill="#14091f"><rect x="247" y="86" width="6" height="8" rx="1"/><rect x="247" y="110" width="6" height="8" rx="1"/><rect x="234" y="99" width="8" height="6" rx="1"/><rect x="258" y="99" width="8" height="6" rx="1"/></g><circle cx="250" cy="102" r="5" fill="#14091f"/></g>
+        <path d="M86 254 L104 196 H296 L314 254 Z" fill="#2a1d3a"/>
+        <circle cx="136" cy="226" r="7" fill="#14091f"/><circle cx="264" cy="226" r="7" fill="#14091f"/><rect x="180" y="214" width="40" height="20" rx="4" fill="#14091f"/>
+      </svg>
+      <div class="cta">
+        <button class="btn pink" data-go="v-guide">Je prépare mon fichier</button>
+        <button class="btn" data-go="v-import">J'ai déjà mon fichier</button>
+        <button class="btn ghost" id="demoBtn">Voir la démo</button>
+      </div>
+    </div>
+  </div>
+  <div class="promise">
+    <div class="wrap">
+      <h2>Tes données ne quittent jamais ton appareil.</h2>
+      <div class="cols">
+        <div class="c"><b>Rien n'est envoyé</b><p>Pas de serveur, pas de compte, pas de traceur. Une règle de sécurité intégrée à la page interdit au navigateur toute connexion sortante.</p></div>
+        <div class="c"><b>Rien n'est stocké</b><p>Ton fichier est lu en mémoire, le temps de la rétrospective. Fermer l'onglet efface tout.</p></div>
+        <div class="c"><b>Tu peux vérifier</b><p>Charge la page, coupe ton wifi, puis importe ton fichier : tout fonctionne quand même. Le code est ouvert.</p></div>
+      </div>
+    </div>
+  </div>
+  <p class="foot wrap">Projet indépendant, non affilié à Instagram ni à Meta. Rembobine ne te demandera jamais ton mot de passe.</p>
+</section>
+
+<!-- ============ GUIDE D'EXPORT ============ -->
+<style>
+#v-guide{background:var(--cream)}
+.page-h{font-size:clamp(34px,5.5vw,64px);line-height:1;letter-spacing:-.04em;font-weight:900;margin:.3em 0 .25em;text-wrap:balance}
+.page-intro{font-size:18px;max-width:62ch;margin:0 0 28px}
+.tracks{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:16px}
+.track{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 2px 0 rgba(20,9,31,.08)}
+.track .n{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font-weight:900;font-size:22px}
+.track h3{margin:4px 0 6px;font-size:21px;letter-spacing:-.01em}
+.track p{margin:0 0 6px}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.path span{background:var(--cream);border:1.5px solid var(--ink);border-radius:8px;padding:2px 9px;font-weight:700;font-size:14.5px;white-space:nowrap}
+.path i{font-style:normal;opacity:.5}
+.set{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 14px;margin:10px 0 4px}
+.set dt{font-weight:800}
+.set dd{margin:0}
+.tag{display:inline-block;font-weight:900;font-size:13px;border-radius:6px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+.tag.k{background:var(--lime)}.tag.x{background:#ffd0c8}.tag.w{background:var(--sun)}
+.keep{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:10px}
+.keep>div{border-radius:16px;padding:14px 16px}
+.keep .yes{background:#eefbd0}.keep .no{background:#ffe6e0}
+.keep h4{margin:0 0 6px;font-size:16px}
+.keep ul{margin:0;padding-left:1.1em}
+.keep li{margin:3px 0}
+.note{background:var(--ink);color:var(--cream);border-radius:22px;padding:20px 22px;margin-bottom:30px}
+.note b{color:var(--lime)}
+@media(max-width:560px){.track{grid-template-columns:1fr}.track .n{width:44px;height:44px;font-size:18px}.set{grid-template-columns:1fr}.set dt{margin-top:6px}}
+</style>
+<section id="v-guide" class="view">
+  <div class="wrap">
+    <div class="top">
+      <button class="brand" data-go="v-home" aria-label="Accueil"><svg viewBox="0 0 38 26"><rect x="1" y="1" width="36" height="24" rx="4" fill="#14091f"/><rect x="5" y="5" width="28" height="9" rx="2" fill="#ff7a1a"/><circle cx="12" cy="17.5" r="3.4" fill="#fff3e3"/><circle cx="26" cy="17.5" r="3.4" fill="#fff3e3"/></svg>Rembobine</button>
+      <nav class="toplinks"><button class="btn small" data-go="v-import">J'ai mon fichier</button></nav>
+    </div>
+    <h1 class="page-h">Récupère ton historique Instagram</h1>
+    <p class="page-intro">Instagram permet à chacun de télécharger une copie de ses données. Ça se demande en deux minutes, mais la préparation du fichier par Instagram peut prendre de quelques minutes à plusieurs jours. <span class="serif">Lance-la maintenant, on t'attend.</span></p>
+    <ol class="tracks">
+      <li class="track"><div class="n">1</div><div>
+        <h3>Ouvre l'Espace Comptes</h3>
+        <p><b>Sur l'application :</b></p>
+        <div class="path"><span>Ton profil</span><i>→</i><span>☰ en haut à droite</span><i>→</i><span>Espace Comptes</span></div>
+        <p><b>Sur ordinateur (instagram.com) :</b></p>
+        <div class="path"><span>Plus</span><i>→</i><span>Paramètres</span><i>→</i><span>Espace Comptes</span></div>
+        <p class="muted">Meta renomme peu à peu l'Espace Comptes en « Compte Meta » : si tu vois ce nom, c'est le même endroit.</p>
+      </div></li>
+      <li class="track"><div class="n">2</div><div>
+        <h3>Demande l'export</h3>
+        <div class="path"><span>Vos informations et autorisations</span><i>→</i><span>Exporter vos informations</span><i>→</i><span>Créer une exportation</span></div>
+        <p>Choisis ton profil <b>Instagram</b> (pas Facebook), puis <b>Exporter sur l'appareil</b>.</p>
+      </div></li>
+      <li class="track"><div class="n">3</div><div>
+        <h3>Règle les options, c'est l'étape importante</h3>
+        <dl class="set">
+          <dt>Plage de dates</dt><dd><span class="tag w">À changer</span><b>Depuis le début</b>. Par défaut Instagram ne propose que la dernière année : sans ce réglage, impossible de choisir une autre année.</dd>
+          <dt>Format</dt><dd><span class="tag w">À changer</span><b>JSON</b>. Obligatoire : le format HTML proposé par défaut n'est pas lisible par Rembobine.</dd>
+          <dt>Qualité des médias</dt><dd><b>Faible</b>. Rembobine ne regarde aucune photo ni vidéo : ça rend juste ton fichier plus léger et plus rapide à télécharger.</dd>
+          <dt>Personnaliser les informations</dt><dd>Le plus simple : <b>tout laisser coché</b>. Pour un fichier plus léger, voici ce qui sert et ce que tu peux décocher (les intitulés exacts varient un peu selon les versions).</dd>
+        </dl>
+        <div class="keep">
+          <div class="yes"><h4><span class="tag k">Garder</span>ce qui nourrit ta rétro</h4><ul>
+            <li><b>Messages</b> : tes top conversations, les reels échangés</li>
+            <li><b>Likes</b>, <b>Commentaires</b>, <b>Enregistrements</b>, <b>Republications</b></li>
+            <li><b>Contenu</b> (publications, stories, reels) et, s'ils sont proposés, <b>Notes</b> et <b>Instants</b></li>
+            <li><b>Interactions avec les stories</b> (likes, sondages, quiz…)</li>
+            <li><b>Followers et abonnements</b></li>
+            <li><b>Informations publicitaires</b> : elles contiennent les vidéos regardées et les publications vues (podium, reels par jour)</li>
+            <li><b>Recherches récentes</b>, <b>Vos sujets</b> (préférences)</li>
+            <li><b>Informations personnelles</b> et <b>Connexion / sécurité</b> : date de création du compte, pour la liste des années</li>
+          </ul></div>
+          <div class="no"><h4><span class="tag x">Décocher</span>ce qui ne sert à rien ici</h4><ul>
+            <li><b>Contacts</b> (carnet d'adresses synchronisé)</li>
+            <li><b>Achats</b> et boutiques</li>
+            <li><b>Applications et sites web</b> connectés</li>
+            <li><b>Collectes de fonds</b> et dons</li>
+            <li>Informations du <b>compte professionnel</b></li>
+            <li>Informations sur tes <b>appareils</b> et l'appareil photo</li>
+            <li><b>Paramètres</b> du compte</li>
+          </ul></div>
+        </div>
+      </div></li>
+      <li class="track"><div class="n">4</div><div>
+        <h3>Lance et patiente</h3>
+        <p>Appuie sur <b>Lancer l'exportation</b>. Instagram te demandera peut-être ton mot de passe : tu le tapes sur Instagram, jamais ici. Meta annonce jusqu'à 30 jours d'attente, mais en pratique c'est souvent quelques heures.</p>
+      </div></li>
+      <li class="track"><div class="n">5</div><div>
+        <h3>Télécharge le fichier et dépose-le ici</h3>
+        <p>Quand tu reçois l'e-mail ou la notification, retourne dans <b>Exporter vos informations</b> → <b>Téléchargements disponibles</b>. Le lien reste valable 4 jours.</p>
+        <p><b>Ne décompresse pas le fichier :</b> dépose le .zip tel quel. S'il y en a plusieurs, dépose-les tous en même temps.</p>
+      </div></li>
+    </ol>
+    <div class="note"><b>Bon à savoir.</b> Instagram n'exporte pas ton temps d'écran ni la liste de tout ce que tu as regardé depuis le début : l'historique des vidéos vues ne couvre souvent que les dernières semaines. Rembobine l'indique à chaque fois qu'un chiffre est une estimation ou ne couvre qu'une partie de l'année.</div>
+    <div class="cta" style="justify-content:flex-start;margin-bottom:48px"><button class="btn pink" data-go="v-import">J'ai mon fichier, on y va</button><button class="btn ghost" id="demoBtn2">Voir la démo en attendant</button></div>
+  </div>
+</section>
+
+<!-- ============ CONFIDENTIALITÉ ============ -->
+<style>
+#v-privacy{background:var(--ink);color:var(--cream)}
+#v-privacy .brand svg rect:first-child{fill:#fff3e3}
+#v-privacy .btn{border-color:var(--cream)}
+#v-privacy .btn.ghost{color:var(--cream)}
+.pv{display:grid;gap:14px;margin:8px 0 40px;padding:0;list-style:none}
+.pv li{border-left:4px solid var(--lime);padding:6px 0 6px 16px;max-width:70ch}
+.pv b{display:block;font-size:18px}
+.check{background:#2a1d3a;border-radius:22px;padding:20px 22px;max-width:760px;margin-bottom:48px}
+.check ol{margin:8px 0 0;padding-left:1.2em}
+.check li{margin:4px 0}
+code{background:rgba(255,255,255,.12);padding:1px 6px;border-radius:6px;font-size:.92em;overflow-wrap:anywhere}
+</style>
+<section id="v-privacy" class="view">
+  <div class="wrap">
+    <div class="top">
+      <button class="brand" data-go="v-home" aria-label="Accueil"><svg viewBox="0 0 38 26"><rect x="1" y="1" width="36" height="24" rx="4" fill="#fff3e3"/><rect x="5" y="5" width="28" height="9" rx="2" fill="#ff7a1a"/><circle cx="12" cy="17.5" r="3.4" fill="#14091f"/><circle cx="26" cy="17.5" r="3.4" fill="#14091f"/></svg>Rembobine</button>
+      <nav class="toplinks"><button class="btn ghost small" data-go="v-home">Retour</button></nav>
+    </div>
+    <h1 class="page-h">Confiance totale, et vérifiable.</h1>
+    <p class="page-intro">Tes messages, tes likes, tes abonnés : ce sont des données parmi les plus intimes qui soient. Rembobine est construit pour qu'elles ne puissent jamais sortir de ton appareil, même par erreur.</p>
+    <ul class="pv">
+      <li><b>Une page, zéro serveur</b>Rembobine est un simple fichier HTML hébergé tel quel. Il n'y a ni serveur qui reçoit des fichiers, ni base de données, ni compte, ni cookie, ni outil de statistiques.</li>
+      <li><b>Lecture locale</b>Ton fichier .zip est ouvert par ton navigateur, directement sur ton appareil. Seuls les fichiers texte utiles sont lus ; les photos et vidéos ne sont même pas ouvertes.</li>
+      <li><b>Connexions sortantes interdites</b>La page embarque une politique de sécurité (<code>Content-Security-Policy</code>) qui bloque toute requête réseau : pas d'envoi, pas d'image distante, pas de police externe. Même si quelqu'un voulait y ajouter un mouchard, le navigateur le bloquerait.</li>
+      <li><b>Aucun stockage</b>Rien n'est écrit sur ton appareil (ni cookie, ni stockage local). Les calculs vivent en mémoire et disparaissent quand tu fermes l'onglet ou touches « Tout effacer ».</li>
+      <li><b>Tu choisis ce que tu partages</b>L'image récapitulative n'est créée que si tu la demandes, et tu peux y masquer les noms de tes amis.</li>
+    </ul>
+    <div class="check">
+      <b>Vérifie par toi-même</b>
+      <ol>
+        <li>Ouvre Rembobine, puis coupe ton wifi ou active le mode avion.</li>
+        <li>Importe ton fichier : la rétrospective fonctionne entièrement hors ligne.</li>
+        <li>Sur ordinateur, ouvre les outils de développement (onglet <code>Réseau</code>) : aucune requête n'apparaît pendant l'analyse.</li>
+        <li>Le code source complet est lisible sur GitHub, ou via « Afficher le code source » de ton navigateur.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMPORT ============ -->
+<style>
+#v-import{background:var(--cream)}
+.drop{position:relative;display:grid;place-items:center;text-align:center;gap:10px;border:3px dashed var(--ink);border-radius:28px;padding:clamp(28px,6vw,64px) 20px;background:#fff;transition:background .2s,transform .2s;cursor:pointer}
+.drop.over{background:#eefbd0;transform:scale(1.01)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop .big{font-size:clamp(22px,3vw,30px);font-weight:900;letter-spacing:-.02em}
+.slot{width:120px;height:22px;border-radius:11px;background:var(--ink);position:relative;margin-bottom:6px}
+.slot::after{content:"";position:absolute;left:14px;right:14px;top:8px;height:6px;border-radius:3px;background:var(--orange)}
+.alt{margin:14px 0 0;font-size:15px}
+.alt label{text-decoration:underline;cursor:pointer;font-weight:700}
+.alt input{position:absolute;width:1px;height:1px;opacity:0}
+.prog{margin:26px 0 0;display:none}
+.prog.on{display:block}
+.bar{height:14px;border-radius:7px;background:#eadfcd;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--orange));transition:width .2s}
+.prog p{margin:8px 0 0;font-weight:700}
+.err{display:none;margin-top:18px;background:#ffe6e0;border-radius:16px;padding:14px 16px;font-weight:600}
+.err.on{display:block}
+</style>
+<section id="v-import" class="view">
+  <div class="wrap">
+    <div class="top">
+      <button class="brand" data-go="v-home" aria-label="Accueil"><svg viewBox="0 0 38 26"><rect x="1" y="1" width="36" height="24" rx="4" fill="#14091f"/><rect x="5" y="5" width="28" height="9" rx="2" fill="#ff7a1a"/><circle cx="12" cy="17.5" r="3.4" fill="#fff3e3"/><circle cx="26" cy="17.5" r="3.4" fill="#fff3e3"/></svg>Rembobine</button>
+      <nav class="toplinks"><button class="btn ghost small" data-go="v-guide">Comment obtenir le fichier ?</button></nav>
+    </div>
+    <h1 class="page-h">Glisse ta cassette.</h1>
+    <p class="page-intro">Dépose le fichier .zip envoyé par Instagram (ou plusieurs, s'il est en plusieurs parties). <span class="serif">Il est lu ici, sur ton appareil, et nulle part ailleurs.</span></p>
+    <label class="drop" id="drop">
+      <input type="file" id="fileIn" multiple accept=".zip,.json,application/zip,application/json">
+      <div class="slot" aria-hidden="true"></div>
+      <div class="big">Dépose ton .zip ici</div>
+      <div class="muted">ou touche pour le choisir</div>
+    </label>
+    <p class="alt muted">Tu as déjà décompressé le fichier ? <label for="dirIn">Choisis le dossier à la place</label>.<input type="file" id="dirIn" webkitdirectory multiple></p>
+    <div class="prog" id="prog"><div class="bar"><i id="progBar"></i></div><p id="progTxt">Lecture…</p></div>
+    <div class="err" id="err"></div>
+    <div style="height:60px"></div>
+  </div>
+</section>
+
+<!-- ============ CHOIX DE L'ANNÉE ============ -->
+<style>
+#v-years{background:var(--ink);color:var(--cream)}
+#v-years .btn{border-color:var(--cream)}
+#v-years .btn.ghost{color:var(--cream)}
+.hello{font-size:18px;margin:0 0 6px}
+.years{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin:22px 0 30px}
+.yr{position:relative;text-align:left;border:0;border-radius:18px;padding:16px 16px 14px;background:#2a1d3a;color:var(--cream);cursor:pointer;transition:transform .15s,background .15s;overflow:hidden}
+.yr:hover:not(:disabled){transform:translateY(-3px);background:#3a2a50}
+.yr:disabled{opacity:.35;cursor:not-allowed}
+.yr .y{font-size:34px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.yr .c{font-size:13.5px;opacity:.8;margin-top:4px}
+.yr .sp{display:flex;align-items:flex-end;gap:2px;height:30px;margin-top:10px}
+.yr .sp i{flex:1;background:var(--lime);border-radius:2px 2px 0 0;min-height:2px}
+.yr.cur::after{content:"en cours";position:absolute;top:12px;right:12px;font-size:11px;font-weight:800;background:var(--orange);color:var(--ink);border-radius:6px;padding:1px 6px}
+.inv{background:#2a1d3a;border-radius:20px;padding:6px 18px 14px;margin-bottom:22px}
+.inv summary{cursor:pointer;font-weight:800;padding:10px 0;list-style-position:outside}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:999px;padding:4px 11px;font-size:14px;font-weight:700;background:rgba(200,245,58,.16);color:var(--lime);white-space:nowrap}
+.chip.off{background:rgba(255,255,255,.07);color:rgba(255,243,227,.5)}
+.files{font-size:13px;opacity:.75;max-height:180px;overflow:auto;margin:10px 0 0;padding-left:1.1em;overflow-wrap:anywhere}
+.yfoot{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:50px}
+</style>
+<section id="v-years" class="view">
+  <div class="wrap">
+    <div class="top">
+      <button class="brand" data-go="v-home" aria-label="Accueil"><svg viewBox="0 0 38 26"><rect x="1" y="1" width="36" height="24" rx="4" fill="#fff3e3"/><rect x="5" y="5" width="28" height="9" rx="2" fill="#ff7a1a"/><circle cx="12" cy="17.5" r="3.4" fill="#14091f"/><circle cx="26" cy="17.5" r="3.4" fill="#14091f"/></svg>Rembobine</button>
+      <nav class="toplinks"><button class="btn ghost small" id="wipe1">Tout effacer</button></nav>
+    </div>
+    <p class="hello serif" id="hello"></p>
+    <h1 class="page-h">Quelle année on rembobine ?</h1>
+    <div class="years" id="years"></div>
+    <details class="inv" id="inv"><summary>Ce que Rembobine a trouvé dans ton fichier</summary><div class="chips" id="chips"></div><div id="unk"></div></details>
+    <div class="yfoot"><button class="btn ghost small" id="wipe2">Tout effacer et quitter</button></div>
+  </div>
+</section>
+
+<!-- ============ LECTEUR (diapos) ============ -->
+<style>
+#v-player{position:fixed;inset:0;background:#07030c;z-index:10}
+#v-player.on{display:grid;place-items:center}
+.frame{position:relative;width:min(100vw,calc(100dvh * 9 / 16));height:min(100dvh,calc(100vw * 16 / 9));max-height:100dvh;overflow:hidden;background:var(--ink);color:var(--cream);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@media(min-width:700px){.frame{height:min(94dvh,1000px);width:calc(min(94dvh,1000px) * 9 / 16);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.6)}}
+.bars{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:4px;z-index:5}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.bars i.done b{width:100%}
+.ctrl{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 12px);right:10px;display:flex;gap:6px;z-index:6}
+.ctrl button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.28);color:#fff;font-size:18px;font-weight:900;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.ctrl button:focus-visible{outline:2px solid #fff}
+.tapL,.tapR{position:absolute;top:0;bottom:0;z-index:4}
+.tapL{left:0;width:32%}.tapR{right:0;width:68%}
+.paused-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);background:rgba(0,0,0,.45);border-radius:999px;padding:8px 16px;font-weight:800;opacity:0;transition:.2s;z-index:7;pointer-events:none}
+.frame.paused .paused-badge{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;opacity:.55;z-index:5;pointer-events:none}
+</style>
+<section id="v-player" class="view" aria-label="Rétrospective">
+  <div class="frame" id="frame">
+    <div class="bars" id="bars"></div>
+    <div class="ctrl"><button id="pauseBtn" aria-label="Pause">❚❚</button><button id="closeBtn" aria-label="Fermer">✕</button></div>
+    <div id="slides"></div>
+    <div class="tapL" id="tapL"></div><div class="tapR" id="tapR"></div>
+    <div class="paused-badge">En pause</div>
+  </div>
+</section>
+<!-- ============ STYLE DES DIAPOS ============ -->
+<style>
+.frame{container-type:size}
+.slide{position:absolute;inset:0;padding:calc(max(10px,env(safe-area-inset-top)) + 66px) 7cqw 9cqh;display:flex;flex-direction:column;justify-content:center;gap:3cqh;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;overflow:hidden}
+.slide.act{opacity:1;visibility:visible}
+.slide>*:not(.deco){position:relative;z-index:1}
+.deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.k{font-family:var(--serif);font-style:italic;font-size:6.2cqw;line-height:1.2;margin:0}
+.h{font-weight:900;font-size:10cqw;line-height:.98;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.h.s{font-size:8.4cqw}
+.p{font-size:4.6cqw;line-height:1.35;margin:0;text-wrap:pretty}
+.small{font-size:3.4cqw;line-height:1.35;opacity:.75;margin:0}
+.big{font-weight:900;font-size:27cqw;line-height:.82;letter-spacing:-.065em;margin:0;font-variant-numeric:tabular-nums}
+.big small{font-size:9cqw;letter-spacing:-.03em;margin-left:1.5cqw}
+.big small.hh{margin:0 1.5cqw}
+.mid{font-weight:900;font-size:15cqw;line-height:.9;letter-spacing:-.05em;margin:0;font-variant-numeric:tabular-nums}
+.hl{background:var(--ink);color:var(--cream);padding:0 .18em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rv{opacity:0}
+.act .rv{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+.act .pop{animation:pop .8s cubic-bezier(.3,1.6,.4,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(5cqh);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pop{from{opacity:0;transform:scale(.3) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes floaty{50%{transform:translateY(-3cqh) rotate(6deg)}}
+@keyframes spinS{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translateY(110cqh) rotate(0)}to{transform:translateY(-30cqh) rotate(40deg)}}
+/* thèmes */
+.t-ink{background:var(--ink);color:var(--cream)}
+.t-orange{background:var(--orange);color:var(--ink)}
+.t-pink{background:var(--pink);color:#fff}
+.t-blue{background:var(--blue);color:#fff}
+.t-lime{background:var(--lime);color:var(--ink)}
+.t-cream{background:var(--cream);color:var(--ink)}
+.t-teal{background:var(--teal);color:var(--cream)}
+.t-sun{background:var(--sun);color:var(--ink)}
+.t-red{background:var(--red);color:#fff}
+.t-pink .hl,.t-blue .hl,.t-red .hl{background:#fff;color:var(--ink)}
+.t-ink .hl,.t-teal .hl{background:var(--lime);color:var(--ink)}
+/* décors */
+.ring{position:absolute;border-radius:50%;border:2.4cqw solid currentColor;opacity:.13}
+.disc{position:absolute;border-radius:50%;opacity:.9}
+.act .ring,.act .disc{animation:floaty 7s ease-in-out infinite}
+.stripes{position:absolute;left:-20%;right:-20%;height:14cqh;transform:rotate(-12deg);background:repeating-linear-gradient(90deg,currentColor 0 4cqw,transparent 4cqw 8cqw);opacity:.1}
+.grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.floaters span{position:absolute;bottom:0;font-size:7cqw;opacity:0}
+.act .floaters span{animation:drift linear infinite;opacity:.85}
+/* intro */
+.cass{width:72cqw;margin:0 auto}
+.act .cass .reel{animation:spin 1s linear infinite reverse;transform-box:fill-box;transform-origin:center}
+.roll{display:inline-flex;overflow:hidden;height:.82em;line-height:.82}
+.roll span{display:flex;flex-direction:column}
+.roll b{display:block;height:.82em;line-height:.82em;font-weight:900}
+.act .roll span{animation:rollY 1.8s cubic-bezier(.6,0,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rollY{from{transform:translateY(0)}to{transform:translateY(var(--to))}}
+/* horloge */
+.clock{width:74cqw;height:74cqw;margin:0 auto;display:block}
+.clock .hb{transform-box:view-box;transform-origin:50% 50%;opacity:0}
+.act .clock .hb{animation:hb .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes hb{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+/* barres de mois */
+.months{display:flex;align-items:flex-end;gap:1.4cqw;height:30cqh}
+.months div{flex:1;display:flex;flex-direction:column;align-items:center;gap:1cqw;height:100%;justify-content:flex-end}
+.months i{width:100%;height:var(--h);background:currentColor;opacity:.28;border-radius:1.6cqw 1.6cqw 0 0;transform-origin:bottom;transform:scaleY(0)}
+.months i.top{opacity:1}
+.act .months i{animation:grow 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes grow{to{transform:scaleY(1)}}
+.months b{font-size:3cqw;font-weight:800;opacity:.75}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.card{background:rgba(255,255,255,.22);border-radius:4cqw;padding:3.4cqw 4cqw}
+.t-ink .card,.t-teal .card,.t-blue .card{background:rgba(255,255,255,.1)}
+.t-lime .card,.t-sun .card,.t-cream .card,.t-orange .card{background:rgba(20,9,31,.08)}
+.card .v{font-weight:900;font-size:8cqw;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.card .l{font-size:3.4cqw;line-height:1.3;margin-top:1cqw;opacity:.85}
+/* 4 compteurs */
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.quad .card{display:flex;flex-direction:column;gap:1cqw;padding:4cqw}
+.quad svg{width:9cqw;height:9cqw}
+.quad .v{font-size:10cqw}
+/* tuiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.tiles .card.wide{grid-column:1/-1}
+/* podium */
+.pod{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:2.4cqw;height:46cqh}
+.pc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;text-align:center}
+.av{width:17cqw;height:17cqw;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:7.4cqw;color:#fff;border:1cqw solid var(--ink);box-shadow:0 0 0 .8cqw var(--cream)}
+.pc.p1 .av{width:22cqw;height:22cqw;font-size:9.4cqw}
+.pc .nm{font-weight:800;font-size:3.1cqw;margin:2cqw 0 .6cqw;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc .sc{font-size:3cqw;opacity:.75;margin-bottom:1.6cqw;white-space:nowrap}
+.blk{width:100%;height:var(--h);border-radius:2.4cqw 2.4cqw 0 0;display:flex;justify-content:center;padding-top:2cqw;font-weight:900;font-size:11cqw;color:var(--ink);transform-origin:bottom;transform:scaleY(0)}
+.act .blk{animation:grow 1s cubic-bezier(.3,1.3,.5,1) both;animation-delay:var(--d)}
+.pc .who{opacity:0;width:100%;display:flex;flex-direction:column;align-items:center}
+.act .pc .who{animation:rise .7s both;animation-delay:var(--d2)}
+.rows{display:grid;gap:2cqw}
+.row{display:flex;align-items:center;gap:3cqw;background:rgba(255,255,255,.1);border-radius:3cqw;padding:2cqw 3cqw}
+.row .rk{font-weight:900;font-size:5cqw;width:6cqw}
+.row .av{width:9cqw;height:9cqw;font-size:4cqw;border-width:.6cqw;box-shadow:none}
+.row .nm{flex:1;font-weight:800;font-size:4cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .sc{font-size:3.4cqw;opacity:.8;white-space:nowrap;font-variant-numeric:tabular-nums}
+.spot{position:absolute;top:-20cqh;width:40cqw;height:120cqh;background:linear-gradient(rgba(255,255,255,.22),transparent 70%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transform-origin:top center}
+.act .spot{animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+canvas.confetti{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+/* bulles de messages */
+.chat{display:grid;gap:2.2cqw}
+.bub{display:flex;align-items:center;gap:3cqw;background:#fff;color:var(--ink);border-radius:5cqw 5cqw 5cqw 1.4cqw;padding:2.4cqw 3.4cqw;max-width:100%}
+.bub:nth-child(even){border-radius:5cqw 5cqw 1.4cqw 5cqw}
+.bub .av{width:10cqw;height:10cqw;font-size:4.4cqw;border:0;box-shadow:none;flex:none}
+.bub .tx{flex:1;min-width:0}
+.bub .nm{font-weight:900;font-size:4.2cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bub .sp{height:1.4cqw;border-radius:1cqw;background:#eee;overflow:hidden;display:flex;margin-top:1.2cqw}
+.bub .sp i{display:block;height:100%}
+.bub .ct{font-weight:900;font-size:5cqw;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bub.first{background:var(--ink);color:var(--cream);padding:3.4cqw 4cqw}
+.bub.first .nm{font-size:5.4cqw}
+.bub.first .ct{font-size:7cqw}
+.legend{display:flex;gap:4cqw;font-size:3.2cqw;font-weight:700}
+.legend i{display:inline-block;width:3cqw;height:3cqw;border-radius:1cqw;margin-right:1.4cqw;vertical-align:-.3cqw}
+/* orbite */
+.orbit{position:relative;width:62cqw;height:62cqw;margin:0 auto}
+.orbit .core{position:absolute;inset:34%;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-weight:900;font-size:5cqw}
+.orbit .lane{position:absolute;border-radius:50%;border:.4cqw dashed currentColor;opacity:.35}
+.orbit .sat{position:absolute;inset:0}
+.act .orbit .sat{animation:spinS var(--sp) linear infinite}
+.orbit .sat b{position:absolute;inset:0}
+.orbit .sat i{position:absolute;left:50%;top:var(--r);width:var(--s);height:var(--s);margin-left:calc(var(--s) / -2);border-radius:50%;background:var(--c)}
+/* emojis & sujets */
+.emo{display:flex;justify-content:center;gap:3cqw;font-size:13cqw;line-height:1}
+.emo span{display:inline-block}
+.act .emo span{animation:pop .7s cubic-bezier(.3,1.6,.4,1) both,bob 2.4s ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + .7s)}
+@keyframes bob{50%{transform:translateY(-1.6cqh)}}
+.tags{display:flex;flex-wrap:wrap;gap:2cqw}
+.tags span{border:.5cqw solid currentColor;border-radius:999px;padding:1cqw 3cqw;font-weight:800;font-size:3.8cqw}
+/* archétype */
+.arch{font-weight:900;font-size:14cqw;line-height:.9;letter-spacing:-.05em;margin:0;overflow-wrap:anywhere}
+.badge{width:44cqw;height:44cqw;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:20cqw;background:var(--ink);box-shadow:0 0 0 2cqw rgba(255,255,255,.25)}
+.act .badge{animation:pop 1s cubic-bezier(.3,1.6,.4,1) both,spinIn 1.2s both}
+@keyframes spinIn{from{rotate:-200deg}to{rotate:0deg}}
+/* récap */
+.recap{background:var(--cream);color:var(--ink);border-radius:5cqw;padding:5cqw;display:grid;gap:3cqw;box-shadow:0 2cqw 0 var(--pink)}
+.recap .yr2{display:flex;justify-content:space-between;align-items:baseline}
+.recap .yr2 b{font-size:11cqw;font-weight:900;letter-spacing:-.05em;line-height:1}
+.recap .yr2 span{font-family:var(--serif);font-style:italic;font-size:4.4cqw}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw 4cqw}
+.rg div b{display:block;font-size:6cqw;font-weight:900;letter-spacing:-.03em;line-height:1.05;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rg div span{font-size:3cqw;opacity:.7}
+.acts{display:flex;flex-wrap:wrap;gap:2cqw;justify-content:center}
+.acts button{border:0;border-radius:999px;padding:2.4cqw 4cqw;min-height:40px;font-weight:800;font-size:3.6cqw;cursor:pointer;background:var(--cream);color:var(--ink)}
+.acts button.pri{background:var(--pink);color:#fff}
+.acts label{display:flex;align-items:center;gap:1.6cqw;font-size:3.4cqw;font-weight:700;cursor:pointer}
+.acts input{width:18px;height:18px;accent-color:var(--pink)}
+.toast{position:absolute;left:50%;bottom:4cqh;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:999px;padding:2cqw 4cqw;font-size:3.4cqw;font-weight:700;z-index:9;white-space:nowrap}
+.frame.interactive .tapL,.frame.interactive .tapR{pointer-events:none}
+.frame.paused .slide *{animation-play-state:paused!important}
+</style>
+<script>
+(() => {
+'use strict';
+/* =========================================================
+   OUTILS
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf = new Intl.NumberFormat('fr-FR');
+const fmt = n => nf.format(Math.round(n));
+const fmt1 = n => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: n < 10 ? 1 : 0 }).format(n);
+const DAY = 864e5;
+const dayKey = t => { const d = new Date(t); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+const startOfDay = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const MOIS_C = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+const dateFr = t => { const d = new Date(t); return `${d.getDate() === 1 ? '1er' : d.getDate()} ${MOIS[d.getMonth()]}`; };
+
+/* Instagram encode les accents « à l'envers » (UTF-8 lu comme Latin-1) : « Ã© » au lieu de « é ». On répare. */
+const utf8 = new TextDecoder('utf-8', { fatal: true });
+function fx(s) {
+  if (typeof s !== 'string' || !/[\u0080-ÿ]/.test(s)) return s || '';
+  const b = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); if (c > 255) return s; b[i] = c; }
+  try { return utf8.decode(b); } catch { return s; }
+}
+
+/* =========================================================
+   LECTEUR ZIP MAISON (aucune bibliothèque externe)
+   Lit uniquement l'index du zip, puis décompresse à la demande
+   les seuls fichiers .json utiles. Les photos/vidéos ne sont jamais ouvertes.
+   ========================================================= */
+const ZIP = (() => {
+  const td = new TextDecoder('utf-8');
+  const view = async (f, a, b) => new DataView(await f.slice(a, b).arrayBuffer());
+  async function list(file) {
+    const size = file.size, tl = Math.min(size, 65536 + 22), tail = await view(file, size - tl, size);
+    let e = -1;
+    for (let i = tail.byteLength - 22; i >= 0; i--) if (tail.getUint32(i, true) === 0x06054b50) { e = i; break; }
+    if (e < 0) throw new Error('Ce fichier ne ressemble pas à un .zip valide (peut-être incomplet ?).');
+    let count = tail.getUint16(e + 10, true), cdSize = tail.getUint32(e + 12, true), cdOff = tail.getUint32(e + 16, true);
+    if (count === 0xffff || cdSize === 0xffffffff || cdOff === 0xffffffff) {           // ZIP64 (fichiers > 4 Go)
+      const lp = e - 20;
+      if (lp >= 0 && tail.getUint32(lp, true) === 0x07064b50) {
+        const zo = Number(tail.getBigUint64(lp + 8, true)), z = await view(file, zo, zo + 56);
+        if (z.getUint32(0, true) === 0x06064b50) { count = Number(z.getBigUint64(32, true)); cdSize = Number(z.getBigUint64(40, true)); cdOff = Number(z.getBigUint64(48, true)); }
+      }
+    }
+    const cd = await view(file, cdOff, cdOff + cdSize), out = [];
+    let p = 0;
+    while (p + 46 <= cd.byteLength && cd.getUint32(p, true) === 0x02014b50) {
+      const flags = cd.getUint16(p + 8, true), method = cd.getUint16(p + 10, true);
+      let comp = cd.getUint32(p + 20, true), unc = cd.getUint32(p + 24, true), off = cd.getUint32(p + 42, true);
+      const nl = cd.getUint16(p + 28, true), xl = cd.getUint16(p + 30, true), cl = cd.getUint16(p + 32, true);
+      const name = td.decode(new Uint8Array(cd.buffer, p + 46, nl));
+      let x = p + 46 + nl; const xe = x + xl;
+      while (x + 4 <= xe) {
+        const id = cd.getUint16(x, true), sz = cd.getUint16(x + 2, true);
+        if (id === 1) {
+          let q = x + 4;
+          if (unc === 0xffffffff) { unc = Number(cd.getBigUint64(q, true)); q += 8; }
+          if (comp === 0xffffffff) { comp = Number(cd.getBigUint64(q, true)); q += 8; }
+          if (off === 0xffffffff) { off = Number(cd.getBigUint64(q, true)); }
+        }
+        x += 4 + sz;
+      }
+      if (!name.endsWith('/')) out.push({ name, method, comp, unc, off, flags, file });
+      p += 46 + nl + xl + cl;
+    }
+    return out;
+  }
+  async function text(en) {
+    if (en.flags & 1) throw new Error('zip chiffré');
+    const h = await view(en.file, en.off, en.off + 30);
+    if (h.getUint32(0, true) !== 0x04034b50) throw new Error('entrée zip corrompue');
+    const start = en.off + 30 + h.getUint16(26, true) + h.getUint16(28, true);
+    const blob = en.file.slice(start, start + en.comp);
+    if (en.method === 0) return blob.text();
+    if (en.method === 8) return new Response(blob.stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+    throw new Error('méthode de compression non gérée');
+  }
+  return { list, text };
+})();
+
+function canInflate() {
+  try { new DecompressionStream('deflate-raw'); return true; } catch { return false; }
+}
+
+/* =========================================================
+   ANALYSE DES FICHIERS DE L'EXPORT
+   Les clés internes des fichiers sont traduites dans la langue du compte
+   (« Author » / « Auteur »…) et Meta change le format de temps en temps :
+   tout est donc lu de façon tolérante.
+   ========================================================= */
+const toMs = v => {
+  if (typeof v === 'string' && /^\d{9,13}$/.test(v)) v = +v;
+  if (typeof v !== 'number' || !isFinite(v)) return 0;
+  if (v > 1e11 && v < 4e12) return v;
+  if (v > 5e8 && v < 4e9) return v * 1000;
+  return 0;
+};
+function findTs(o, d = 0) {
+  if (!o || typeof o !== 'object' || d > 5) return 0;
+  if (!Array.isArray(o)) for (const k of ['timestamp_ms', 'timestamp', 'creation_timestamp', 'taken_at', 'time']) if (k in o) { const t = toMs(o[k]); if (t) return t; }
+  for (const k in o) { const v = o[k]; if (v && typeof v === 'object') { const t = findTs(v, d + 1); if (t) return t; } }
+  return 0;
+}
+const WHO = /^(author|auteur|autrice|owner|media owner|propriétaire.*|proprietaire.*|username|user ?name|nom d.utilisateur|nom de compte|compte|account|profile|profil|creator|créat(eur|rice)|user|utilisateur)$/i;
+const UREG = /^[A-Za-z0-9._]{1,30}$/;
+const NOT_USER = new Set(['p', 'reel', 'reels', 'stories', 'explore', 'accounts', 'direct', 'tv', '_u', 'www', 'about', 'legal']);
+function userFromHref(h) {
+  const m = /instagram\.com\/(?:_u\/)?([A-Za-z0-9._]{1,30})\/?(?:[?#]|$)/.exec(h || '');
+  return m && !NOT_USER.has(m[1].toLowerCase()) ? m[1] : '';
+}
+function deepWho(o, d) {
+  if (!o || typeof o !== 'object' || d > 5) return '';
+  if (!Array.isArray(o)) {
+    if (typeof o.label === 'string' && WHO.test(o.label.trim()) && typeof o.value === 'string' && o.value) return fx(o.value);
+    if (typeof o.href === 'string') { const u = userFromHref(o.href); if (u) return u; }
+  }
+  for (const k in o) { const v = o[k]; if (v && typeof v === 'object') { const w = deepWho(v, d + 1); if (w) return w; } }
+  return '';
+}
+function findWho(r) {
+  if (!r || typeof r !== 'object') return '';
+  const m = r.string_map_data;
+  if (m) for (const k in m) if (WHO.test(k.trim())) { const v = fx(m[k] && m[k].value); if (v) return v; }
+  if (typeof r.title === 'string' && UREG.test(r.title)) return r.title;
+  const l = r.string_list_data;
+  if (Array.isArray(l) && l[0]) {
+    if (typeof l[0].value === 'string' && UREG.test(l[0].value)) return l[0].value;
+    const u = userFromHref(l[0].href); if (u) return u;
+  }
+  return deepWho(r, 0);
+}
+/* première valeur texte « humaine » d'un enregistrement (recherches, sujets) */
+function firstText(r) {
+  const m = r && r.string_map_data;
+  if (m) for (const k in m) { const v = m[k] && m[k].value; if (typeof v === 'string' && v && !/^https?:/.test(v)) return fx(v); }
+  if (r && Array.isArray(r.string_list_data) && r.string_list_data[0]?.value) return fx(r.string_list_data[0].value);
+  if (r && typeof r.title === 'string' && r.title) return fx(r.title);
+  if (r && Array.isArray(r.label_values)) for (const it of r.label_values) if (typeof it?.value === 'string' && it.value && !/^https?:/.test(it.value)) return fx(it.value);
+  return '';
+}
+function records(j) {
+  if (Array.isArray(j)) return j;
+  if (j && typeof j === 'object') {
+    let best = null;
+    for (const k in j) { const v = j[k]; if (Array.isArray(v) && v.length && typeof v[0] === 'object' && (!best || v.length > best.length)) best = v; }
+    if (best) return best;
+  }
+  return [];
+}
+
+/* Classement des fichiers par leur chemin. L'ordre compte. */
+const RULES = [
+  [/\/messages\/inbox\/[^/]+\/message_\d+\.json$/, 'thread'],
+  [/videos_watched|reels_watched|watched_videos|watched_reels/, 'viewVideo'],
+  [/posts_viewed|viewed_posts/, 'viewPost'],
+  [/message_requests|advertisers|ads_clicked|ads_viewed|suggested_(profiles|accounts)|\/media\//, null],
+  [/liked_posts/, 'likePost'],
+  [/liked_comments/, 'likeComment'],
+  [/story_likes/, 'storyLike'],
+  [/story_interactions|story_sticker|\/polls\.json|quizzes|emoji_sliders|questions\.json|countdowns|emoji_story_reactions|emoji_reactions/, 'storyInteract'],
+  [/saved_posts|saved_media/, 'save'],
+  [/(post|reels?)_comments|\/comments\/[^/]*\.json$/, 'comment'],
+  [/repost/, 'repost'],
+  [/instant/, 'instant'],
+  [/(^|\/)notes?(_\d+)?\.json$|\/notes\//, 'note'],
+  [/content\/(posts|archived_posts)(_\d+)?\.json$|(^|\/)posts_\d+\.json$/, 'post'],
+  [/content\/stories|(^|\/)stories\.json$/, 'story'],
+  [/content\/reels|(^|\/)reels\.json$/, 'reel'],
+  [/followers(_\d+)?\.json$/, 'follower'],
+  [/(^|\/)following(_\d+)?\.json$/, 'follow'],
+  [/recently_unfollowed/, 'unfollowed'],
+  [/close_friends/, 'closeFriend'],
+  [/searches|search_history/, 'search'],
+  [/personal_information\.json$/, 'me'],
+  [/signup|registration/, 'signup'],
+  [/your_topics|recommended_topics/, 'topics'],
+  [/login_activity/, 'login'],
+];
+const classify = p => { const l = p.toLowerCase().replace(/\\/g, '/'); for (const [re, c] of RULES) if (re.test(l)) return c; return undefined; };
+
+const EV_KEYS = ['likePost', 'likeComment', 'storyLike', 'storyInteract', 'save', 'comment', 'viewVideo', 'viewPost', 'repost', 'instant', 'note', 'post', 'story', 'reel', 'follower', 'follow', 'unfollowed', 'closeFriend', 'search', 'login'];
+const EMO = /\p{Extended_Pictographic}(?:\p{Emoji_Modifier}|️|‍\p{Extended_Pictographic}️?)*/gu;
+const SYS_MSG = /^(reacted .+ to your message|liked a message|a réagi .+ à (votre|ton) message|a aimé un message|.+ a réagi .+ à votre message)/i;
+
+/* entries : [{path, read()}] -> données normalisées, gardées uniquement en mémoire */
+async function parseExport(entries, onProgress) {
+  const D = { me: { username: '', name: '', created: 0 }, ev: {}, threads: new Map(), topics: [], seen: {}, unknown: [], htmlOnly: false, maxT: 0, minT: Infinity };
+  EV_KEYS.forEach(k => D.ev[k] = []);
+  const jsonEntries = entries.filter(e => /\.json$/i.test(e.path));
+  const htmlCount = entries.filter(e => /\.html?$/i.test(e.path)).length;
+  if (!jsonEntries.length) { D.htmlOnly = htmlCount > 0; return D; }
+  let done = 0;
+  const todo = jsonEntries.map(e => ({ e, c: classify(e.path) })).filter(x => {
+    if (x.c === undefined) { D.unknown.push(x.e.path); return false; }
+    return x.c !== null;
+  });
+  const total = todo.length || 1;
+  const work = async ({ e, c }) => {
+    let j;
+    try { j = JSON.parse(await e.read()); } catch { done++; return; }
+    D.seen[c] = (D.seen[c] || 0) + 1;
+    if (c === 'thread') addThread(D, e.path, j);
+    else if (c === 'me') {
+      const r = records(j)[0] || j, m = (r && r.string_map_data) || {};
+      for (const k in m) {
+        const v = fx(m[k] && m[k].value);
+        if (!v) continue;
+        if (/^(user ?name|nom d.utilisateur)$/i.test(k.trim())) D.me.username = v;
+        else if (/^(name|nom)$/i.test(k.trim())) D.me.name = v;
+      }
+    } else if (c === 'signup') {
+      const t = findTs(records(j)[0] || j); if (t) D.me.created = D.me.created ? Math.min(D.me.created, t) : t;
+    } else if (c === 'topics') {
+      for (const r of records(j)) { const v = firstText(r); if (v && D.topics.length < 40 && !D.topics.includes(v)) D.topics.push(v); }
+    } else {
+      const arr = D.ev[c];
+      for (const r of records(j)) {
+        const t = findTs(r);
+        if (!t) continue;
+        const it = { t };
+        if (c !== 'post' && c !== 'story' && c !== 'reel' && c !== 'login' && c !== 'note' && c !== 'instant') {
+          const w = c === 'search' ? firstText(r) : findWho(r);
+          if (w) it.w = c === 'search' ? w : w.replace(/^@/, '');
+        }
+        arr.push(it);
+      }
+    }
+    done++;
+    onProgress && onProgress(done / total);
+  };
+  /* lecture en parallèle, par petits paquets */
+  let i = 0;
+  const runners = Array.from({ length: 6 }, async () => { while (i < todo.length) await work(todo[i++]); });
+  await Promise.all(runners);
+  finalize(D);
+  return D;
+}
+
+function addThread(D, path, j) {
+  const folder = path.replace(/\\/g, '/').replace(/\/message_\d+\.json$/i, '');
+  let th = D.threads.get(folder);
+  if (!th) { th = { title: fx(j.title || ''), parts: (j.participants || []).map(p => fx(p.name || '')).filter(Boolean), msgs: [] }; D.threads.set(folder, th); }
+  for (const m of (j.messages || [])) {
+    const t = toMs(m.timestamp_ms) || toMs(m.timestamp);
+    if (!t) continue;
+    const content = fx(m.content || '');
+    if (content && SYS_MSG.test(content) && !m.share) continue;
+    const s = fx(m.sender_name || '');
+    let k = 'txt', o = '';
+    if (m.share) {
+      const link = String(m.share.link || '');
+      k = /instagram\.com\/(reels?|reel)\//i.test(link) ? 'reel' : (/instagram\.com\/(p|tv)\//i.test(link) ? 'post' : 'share');
+      o = fx(m.share.original_content_owner || '').replace(/^@/, '');
+    } else if (m.photos) k = 'photo';
+    else if (m.videos) k = 'video';
+    else if (m.audio_files) k = 'audio';
+    else if (m.call_duration !== undefined) k = 'call';
+    else if (m.sticker) k = 'sticker';
+    const it = { t, s, k };
+    if (o) it.o = o;
+    if (k === 'call') it.cd = +m.call_duration || 0;
+    if (content && k === 'txt') { const em = content.match(EMO); if (em) it.e = em.slice(0, 12); }
+    th.msgs.push(it);
+  }
+}
+
+function finalize(D) {
+  /* Qui est « moi » dans les conversations ? La personne présente dans le plus de fils. */
+  const cnt = new Map();
+  for (const th of D.threads.values()) for (const p of new Set(th.parts)) cnt.set(p, (cnt.get(p) || 0) + 1);
+  let me = '', best = 0;
+  for (const [p, c] of cnt) if (c > best) { best = c; me = p; }
+  if (D.me.name && cnt.has(D.me.name)) me = D.me.name;
+  D.me.dm = me;
+  const threads = [];
+  for (const th of D.threads.values()) {
+    if (!th.msgs.length) continue;
+    const others = th.parts.filter(p => p !== me);
+    th.group = others.length > 1;
+    th.label = th.group ? (th.title || others.slice(0, 3).join(', ')) : (others[0] || th.title || 'Compte supprimé');
+    for (const m of th.msgs) m.me = m.s === me;
+    threads.push(th);
+  }
+  D.threads = threads;
+  /* bornes temporelles */
+  const bump = t => { if (t > D.maxT) D.maxT = t; if (t < D.minT) D.minT = t; };
+  for (const k of EV_KEYS) for (const e of D.ev[k]) bump(e.t);
+  for (const th of threads) for (const m of th.msgs) bump(m.t);
+  if (D.me.created && D.me.created < D.minT) D.minT = D.me.created;
+}
+/* =========================================================
+   CALCUL DES STATISTIQUES D'UNE ANNÉE
+   ========================================================= */
+const ACTIVE = ['likePost', 'likeComment', 'storyLike', 'storyInteract', 'save', 'comment', 'viewVideo', 'viewPost', 'repost', 'instant', 'note', 'post', 'story', 'reel', 'search', 'follow'];
+const argmax = a => a.reduce((bi, v, i) => v > a[bi] ? i : bi, 0);
+const keyToTime = k => new Date(Math.floor(k / 10000), Math.floor(k / 100) % 100 - 1, k % 100).getTime();
+
+function activeTimes(D, a, b) {
+  const out = [];
+  for (const k of ACTIVE) for (const e of D.ev[k]) if (e.t >= a && e.t < b) out.push(e.t);
+  for (const th of D.threads) for (const m of th.msgs) if (m.me && m.t >= a && m.t < b) out.push(m.t);
+  return out;
+}
+
+/* liste des années, depuis la création du compte */
+function yearsSummary(D) {
+  const counts = new Map();
+  const add = t => { const d = new Date(t), y = d.getFullYear(); if (!counts.has(y)) counts.set(y, new Array(12).fill(0)); counts.get(y)[d.getMonth()]++; };
+  for (const k of ACTIVE) for (const e of D.ev[k]) add(e.t);
+  for (const th of D.threads) for (const m of th.msgs) add(m.t);
+  if (!counts.size) return [];
+  const ys = [...counts.keys()];
+  let y0 = Math.min(...ys); const y1 = Math.max(...ys);
+  if (D.me.created) y0 = Math.min(y0, new Date(D.me.created).getFullYear());
+  const out = [];
+  for (let y = y1; y >= y0; y--) { const m = counts.get(y) || new Array(12).fill(0); out.push({ y, months: m, total: m.reduce((s, v) => s + v, 0) }); }
+  return out;
+}
+
+function computeYear(D, Y) {
+  const a = new Date(Y, 0, 1).getTime(), b = new Date(Y + 1, 0, 1).getTime();
+  const inY = e => e.t >= a && e.t < b;
+  const pStart = Math.max(a, D.me.created || a), pEnd = Math.min(b, D.maxT + 1);
+  const days = Math.max(1, Math.round((startOfDay(pEnd - 1) - startOfDay(pStart)) / DAY) + 1);
+  const S = { Y, days, partial: pEnd < b - DAY, pEnd, me: D.me, n: {} };
+  const E = {};
+  for (const k of EV_KEYS) { E[k] = D.ev[k].filter(inY); S.n[k] = E[k].length; }
+
+  /* --- temps passé (estimation par sessions d'activité) --- */
+  const act = activeTimes(D, a, b).sort((x, y) => x - y);
+  S.actions = act.length;
+  let total = 0, sessions = 0, s0 = null, prev = null;
+  const GAP = 10 * 60e3, BASE = 90e3;
+  for (const t of act) {
+    if (prev === null || t - prev > GAP) { if (s0 !== null) { total += prev - s0 + BASE; sessions++; } s0 = t; }
+    prev = t;
+  }
+  if (s0 !== null) { total += prev - s0 + BASE; sessions++; }
+  S.minPerDay = total / 60e3 / days;
+  S.hoursTotal = total / 36e5;
+  S.sessionsPerDay = sessions / days;
+
+  /* --- rythme --- */
+  const hours = new Array(24).fill(0), wd = new Array(7).fill(0), months = new Array(12).fill(0), perDay = new Map();
+  for (const t of act) {
+    const d = new Date(t);
+    hours[d.getHours()]++; wd[d.getDay()]++; months[d.getMonth()]++;
+    const k = dayKey(t); perDay.set(k, (perDay.get(k) || 0) + 1);
+  }
+  S.hours = hours; S.peakHour = argmax(hours); S.wd = wd; S.peakDay = argmax(wd); S.months = months; S.peakMonth = argmax(months);
+  const night = hours.slice(22).reduce((s, v) => s + v, 0) + hours.slice(0, 5).reduce((s, v) => s + v, 0);
+  S.nightShare = act.length ? night / act.length : 0;
+  let bk = 0, bc = 0;
+  for (const [k, c] of perDay) if (c > bc) { bc = c; bk = k; }
+  S.bestDay = bk ? { t: keyToTime(bk), n: bc } : null;
+  const ds = [...perDay.keys()].map(keyToTime).sort((x, y) => x - y);
+  let st = 0, cur = 0, last = null;
+  for (const t of ds) { cur = last !== null && Math.round((t - last) / DAY) === 1 ? cur + 1 : 1; if (cur > st) st = cur; last = t; }
+  S.streak = st; S.activeDays = ds.length;
+
+  /* --- vidéos vues (historique souvent limité aux dernières semaines) --- */
+  const vv = E.viewVideo;
+  if (vv.length) {
+    let mn = Infinity, mx = 0; for (const e of vv) { if (e.t < mn) mn = e.t; if (e.t > mx) mx = e.t; }
+    S.viewDays = Math.round((startOfDay(mx) - startOfDay(mn)) / DAY) + 1;
+    S.reelsPerDay = vv.length / S.viewDays;
+  }
+
+  /* --- créateurs préférés --- */
+  const self = (D.me.username || '').toLowerCase();
+  const add = (map, w, n = 1) => { if (!w) return; const k = w.toLowerCase(); if (k === self || !UREG.test(w)) return; const o = map.get(k) || { name: w, v: 0 }; o.v += n; map.set(k, o); };
+  const views = new Map(), inter = new Map(), shared = new Map();
+  for (const e of E.viewVideo) add(views, e.w);
+  for (const e of E.viewPost) add(views, e.w);
+  for (const e of E.likePost) add(inter, e.w);
+  for (const e of E.storyLike) add(inter, e.w);
+  for (const e of E.save) add(inter, e.w);
+  for (const e of E.comment) add(inter, e.w);
+  for (const th of D.threads) for (const m of th.msgs) if (m.me && m.o && m.t >= a && m.t < b) { add(inter, m.o); add(shared, m.o); }
+  const viewsTotal = [...views.values()].reduce((s, o) => s + o.v, 0);
+  const top = m => [...m.values()].sort((x, y) => y.v - x.v).slice(0, 5);
+  if (viewsTotal >= 40 && views.size >= 5) { S.creators = top(views); S.creatorMode = 'vues'; }
+  else { S.creators = top(inter); S.creatorMode = 'interactions'; }
+  S.topShared = top(shared)[0] || null;
+
+  /* --- messages --- */
+  const per = [], emo = new Map();
+  const M = { sent: 0, recv: 0, photos: 0, audio: 0, callS: 0, reelsSent: 0, reelsRecv: 0, first: null };
+  for (const th of D.threads) {
+    let s = 0, r = 0, rs = 0, rr = 0;
+    for (const m of th.msgs) {
+      if (m.t < a || m.t >= b) continue;
+      if (m.me) {
+        s++;
+        if (m.k === 'photo' || m.k === 'video') M.photos++;
+        if (m.k === 'audio') M.audio++;
+        if (m.k === 'reel') rs++;
+        if (m.e) for (const x of m.e) { const kx = x.replace(/️/g, ''); emo.set(kx, (emo.get(kx) || 0) + 1); }
+        if (!M.first || m.t < M.first.t) M.first = { t: m.t, to: th.label, group: th.group };
+      } else { r++; if (m.k === 'reel') rr++; }
+      if (m.k === 'call') M.callS += m.cd || 0;
+    }
+    if (s + r) per.push({ label: th.label, group: th.group, s, r, rs, rr });
+    M.sent += s; M.recv += r; M.reelsSent += rs; M.reelsRecv += rr;
+  }
+  const solo = per.filter(p => !p.group);
+  M.people = solo.length;
+  M.groups = per.length - solo.length;
+  M.top = solo.slice().sort((x, y) => (y.s + y.r) - (x.s + x.r)).slice(0, 5);
+  M.topGroup = per.filter(p => p.group).sort((x, y) => (y.s + y.r) - (x.s + x.r))[0] || null;
+  M.reelTop = solo.filter(p => p.rs + p.rr > 0).sort((x, y) => (y.rs + y.rr) - (x.rs + x.rr)).slice(0, 5);
+  M.emoji = [...emo.entries()].sort((x, y) => y[1] - x[1]).slice(0, 5);
+  M.perDay = M.sent / days;
+  S.msg = M;
+
+  /* --- abonnés (la liste exportée est un instantané d'aujourd'hui) --- */
+  const low = arr => new Set(arr.map(e => (e.w || '').toLowerCase()).filter(Boolean));
+  const F = low(D.ev.follower), G = low(D.ev.follow);
+  let mutual = 0; for (const x of F) if (G.has(x)) mutual++;
+  let oldest = null; for (const e of D.ev.follower) if (e.w && (!oldest || e.t < oldest.t)) oldest = e;
+  let firstY = null; for (const e of E.follower) if (e.w && (!firstY || e.t < firstY.t)) firstY = e;
+  S.fol = {
+    followers: F.size || D.ev.follower.length, following: G.size || D.ev.follow.length,
+    gained: E.follower.length, followed: E.follow.length, unfollowed: E.unfollowed.length,
+    mutual, fans: Math.max(0, F.size - mutual), notBack: Math.max(0, G.size - mutual),
+    oldest, firstY, close: D.ev.closeFriend.length
+  };
+
+  /* --- recherches & sujets --- */
+  const q = new Map();
+  for (const e of E.search) if (e.w) { const k = e.w.toLowerCase(); const o = q.get(k) || { name: e.w, v: 0 }; o.v++; q.set(k, o); }
+  S.searches = { n: E.search.length, top: [...q.values()].sort((x, y) => y.v - x.v).slice(0, 3) };
+  S.topics = D.topics.slice(0, 8);
+
+  /* --- archétype --- */
+  const created = S.n.post + S.n.story + S.n.reel + S.n.note + S.n.instant;
+  const cand = [
+    ['epistolaire', M.sent / days / 25],
+    ['mecene', (S.n.likePost + S.n.likeComment + S.n.storyLike) / days / 12],
+    ['archiviste', S.n.save / days / 1.2],
+    ['artiste', created / days / .35],
+    ['noctambule', S.nightShare > .33 ? S.nightShare / .33 : 0],
+    ['cinephile', (S.reelsPerDay || 0) / 60],
+  ].sort((x, y) => y[1] - x[1]);
+  S.arch = (S.actions / days < 4) ? 'fantome' : cand[0][0];
+  return S;
+}
+
+const ARCH = {
+  epistolaire: { n: 'Épistolaire', i: '✉️', d: "Pour toi, Instagram est d'abord une messagerie. Madame de Sévigné peut aller se rhabiller." },
+  mecene: { n: 'Mécène du cœur', i: '❤️', d: "Tu distribues les likes comme d'autres les compliments : généreusement, et sans compter." },
+  archiviste: { n: 'Archiviste', i: '🔖', d: "Recettes, voyages, idées : tu enregistres tout. Un jour, tu ouvriras tes enregistrements. Un jour." },
+  artiste: { n: 'Artiste', i: '🎨', d: "Tu ne te contentes pas de regarder : tu publies, tu racontes, tu fabriques." },
+  noctambule: { n: 'Noctambule', i: '🌙', d: "C'est quand la ville dort que ton fil se réveille. Les meilleures idées arrivent après minuit." },
+  cinephile: { n: 'Cinéphile du scroll', i: '🎬', d: "Les reels défilent, tu ne décroches pas. Ton pouce a couru un marathon cette année." },
+  fantome: { n: 'Fantôme élégant', i: '👻', d: "Tu passes, tu regardes, tu repars. Discrétion absolue : l'algorithme lui-même se demande qui tu es." },
+};
+/* =========================================================
+   DONNÉES DE DÉMONSTRATION (entièrement inventées)
+   ========================================================= */
+function makeDemo() {
+  let seed = 20261206;
+  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pickW = (arr, w) => { let s = 0; const tot = w.reduce((x, y) => x + y, 0), r = rnd() * tot; for (let i = 0; i < arr.length; i++) { s += w[i]; if (r < s) return arr[i]; } return arr[arr.length - 1]; };
+  const zipf = n => Array.from({ length: n }, (_, i) => 1 / Math.pow(i + 1, 1.05));
+  const friends = ['Léa Martin', 'Hugo Delorme', 'Camille Vert', 'Inès Benali', 'Théo Garnier', 'Manon Roux', 'Yanis Haddad', 'Chloé Perrin', 'Louis Faure', 'Sarah Cohen', 'Noah Lambert', 'Jade Moreau', 'Adam Petit', 'Lina Rossi', 'Gabriel Simon', 'Zoé Laurent', 'Rayan Mercier', 'Alice Fontaine'];
+  const fw = zipf(friends.length);
+  const creators = ['petitecuisinedemimi', 'voyages.lents', 'le_cinema_de_minuit', 'astro.nomade', 'dessins_de_noe', 'musee.imaginaire', 'runwithjules', 'lafabriqueasons', 'plantes.et.cie', 'bd_du_dimanche', 'velo.paris', 'archi.brutale', 'chat.philosophe', 'vinyles_et_cafe', 'mode.lente', 'la_minute_science', 'photographie.argentique', 'recettes.vertes', 'theatre.en.coulisses', 'ski.alpin.fr', 'humour_de_bureau', 'jardin.secret', 'lecture.du.soir', 'street.food.lyon', 'oceans.bleus'];
+  const cw = zipf(creators.length);
+  const groups = [{ label: 'Coloc forever 🏠', parts: ['Léa Martin', 'Inès Benali', 'Théo Garnier'] }, { label: 'Week-end Bretagne', parts: ['Hugo Delorme', 'Camille Vert', 'Manon Roux', 'Yanis Haddad'] }, { label: 'Atelier écriture', parts: ['Chloé Perrin', 'Louis Faure', 'Sarah Cohen'] }];
+  const emojis = ['😂', '❤️', '🥹', '🔥', '😭', '✨', '👀', '🙏', '😅', '🫶', '💀', '🥲'];
+  const ew = zipf(emojis.length);
+  const D = { me: { username: 'toi.demo', name: 'Toi', created: new Date(2017, 2, 14).getTime(), dm: 'Toi' }, ev: {}, threads: [], topics: ['Cuisine du monde', 'Voyages en train', 'Cinéma', 'Illustration', 'Course à pied', 'Astronomie', 'Plantes d\'intérieur', 'Bande dessinée'], seen: {}, unknown: [], maxT: 0, minT: 0, demo: true };
+  EV_KEYS.forEach(k => D.ev[k] = []);
+  const th = new Map();
+  for (const f of friends) th.set(f, { label: f, title: f, parts: [f, 'Toi'], group: false, msgs: [] });
+  for (const g of groups) th.set(g.label, { label: g.label, title: g.label, parts: [...g.parts, 'Toi'], group: true, msgs: [] });
+  const end = new Date(2026, 11, 5, 21, 0).getTime();
+  const hourW = [3, 2, 1, .5, .2, .2, .6, 2.5, 4, 3, 2.5, 3, 5, 4.5, 3, 2.5, 3, 4, 5, 6, 7, 8, 9, 6];
+  const H = Array.from({ length: 24 }, (_, i) => i);
+  for (let day = D.me.created; day < end; day += DAY) {
+    const d = new Date(day), y = d.getFullYear(), age = (y - 2017) / 9;
+    const summer = d.getMonth() === 6 || d.getMonth() === 7 ? 1.35 : 1;
+    const sessions = Math.round((2 + rnd() * 4 + age * 4) * summer);
+    for (let s = 0; s < sessions; s++) {
+      const h = pickW(H, hourW);
+      let t = startOfDay(day) + h * 36e5 + Math.floor(rnd() * 36e5);
+      if (t > end) break;
+      const len = 4 + Math.floor(rnd() * 14 * (0.5 + age));
+      for (let e = 0; e < len; e++) {
+        t += 15e3 + rnd() * 70e3;
+        const r = rnd(), c = pickW(creators, cw);
+        if (r < .42) D.ev.likePost.push({ t, w: c });
+        else if (r < .50) D.ev.storyLike.push({ t, w: rnd() < .5 ? c : pickW(creators, cw) });
+        else if (r < .55) D.ev.save.push({ t, w: c });
+        else if (r < .58) D.ev.likeComment.push({ t, w: c });
+        else if (r < .60) D.ev.comment.push({ t, w: c });
+        else if (r < .62) D.ev.storyInteract.push({ t, w: pickW(friends, fw).toLowerCase().replace(/\s/g, '.') });
+        else if (r < .63 && t > new Date(2025, 7, 1).getTime()) D.ev.repost.push({ t, w: c });
+        else if (end - t < 42 * DAY) D.ev.viewVideo.push({ t, w: pickW(creators, cw) });
+      }
+      if (rnd() < .55) {                                  // une conversation pendant la session
+        const useGroup = rnd() < .18;
+        const conv = useGroup ? th.get(groups[Math.floor(rnd() * groups.length)].label) : th.get(pickW(friends, fw));
+        const n = 3 + Math.floor(rnd() * 22);
+        for (let m = 0; m < n; m++) {
+          t += 8e3 + rnd() * 90e3;
+          const mine = rnd() < .48;
+          const s2 = mine ? 'Toi' : (conv.group ? conv.parts[Math.floor(rnd() * (conv.parts.length - 1))] : conv.label);
+          const rr = rnd();
+          const it = { t, s: s2, k: 'txt', me: mine };
+          if (rr < .13) { it.k = 'reel'; it.o = pickW(creators, cw); }
+          else if (rr < .17) it.k = 'photo';
+          else if (rr < .19) it.k = 'audio';
+          else if (mine && rr < .4) it.e = [pickW(emojis, ew)];
+          conv.msgs.push(it);
+        }
+        if (rnd() < .01) conv.msgs.push({ t: t + 1000, s: 'Toi', k: 'call', cd: 300 + Math.floor(rnd() * 3000), me: true });
+      }
+      if (rnd() < .04) D.ev.search.push({ t, w: pickW(['velo.paris', 'recette tarte tatin', 'expo Orsay', 'petitecuisinedemimi', 'astro.nomade', 'friperie Lyon', 'train de nuit'], [5, 3, 2, 4, 2, 1, 2]) });
+    }
+    if (rnd() < .4 + age * .3) D.ev.story.push({ t: startOfDay(day) + 19 * 36e5 + rnd() * 3e6 });
+    if (rnd() < .07) D.ev.post.push({ t: startOfDay(day) + 18 * 36e5 });
+    if (y >= 2021 && rnd() < .025) D.ev.reel.push({ t: startOfDay(day) + 20 * 36e5 });
+    if (y >= 2024 && rnd() < .06) D.ev.note.push({ t: startOfDay(day) + 13 * 36e5 });
+    if (day > new Date(2026, 4, 14).getTime() && rnd() < .18) D.ev.instant.push({ t: startOfDay(day) + 17 * 36e5 + rnd() * 3e6 });
+  }
+  /* abonnés */
+  const span = end - D.me.created;
+  for (let i = 0; i < 640; i++) D.ev.follower.push({ t: D.me.created + Math.pow(rnd(), .7) * span, w: (i < 400 ? 'ami' : 'fan') + '.' + i });
+  for (let i = 0; i < 520; i++) D.ev.follow.push({ t: D.me.created + Math.pow(rnd(), .8) * span, w: (i < 400 ? 'ami' : 'compte') + '.' + i });
+  D.ev.follower.push({ t: D.me.created + 3 * DAY, w: 'lea.martin' }); D.ev.follow.push({ t: D.me.created + 3 * DAY, w: 'lea.martin' });
+  for (let i = 0; i < 23; i++) D.ev.unfollowed.push({ t: end - rnd() * 300 * DAY, w: 'ex.' + i });
+  for (let i = 0; i < 14; i++) D.ev.closeFriend.push({ t: end - rnd() * 900 * DAY, w: 'ami.' + i });
+  D.threads = [...th.values()].filter(x => x.msgs.length);
+  for (const k of EV_KEYS) D.ev[k].sort((x, y) => x.t - y.t);
+  D.maxT = end; D.minT = D.me.created;
+  return D;
+}
+/* =========================================================
+   FABRICATION DES DIAPOS
+   ========================================================= */
+const AVC = ['#ff2e7e', '#ff7a1a', '#2b50ff', '#7a4dff', '#00a37a', '#e6261f', '#e0a100', '#0a9ec2'];
+const hash = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) | 0; return Math.abs(h); };
+const initials = n => {
+  const w = String(n).replace(/^@/, '').split(/[\s._-]+/).filter(Boolean);
+  const l = w.length > 1 && /\s/.test(n) ? w[0][0] + w[1][0] : (w[0] || '?')[0];
+  return [...l].map(x => x.toUpperCase()).join('');
+};
+const avatar = (n, extra = '') => { const h = hash(n); return `<span class="av" style="background:linear-gradient(135deg,${AVC[h % 8]},${AVC[(h >> 4) % 8]})${extra}">${esc(initials(n))}</span>`; };
+const isUser = n => UREG.test(n);
+const disp = n => isUser(n) ? '@' + n : n;
+const counter = (v, o = '') => `<span data-count="${v}" ${o}>0</span>`;
+const freq = (c, days) => {
+  if (!c) return 'aucun·e cette année';
+  const r = c / days;
+  if (r >= 1) return `${fmt1(r)} par jour`;
+  const n = Math.round(days / c);
+  return n <= 1 ? 'environ 1 par jour' : n < 14 ? `1 tous les ${n} jours` : `1 toutes les ${Math.round(n / 7)} semaines`;
+};
+const hm = m => m >= 60 ? `${Math.floor(m / 60)}<small class="hh">h</small>${String(Math.round(m % 60)).padStart(2, '0')}` : `${Math.round(m)}<small>min</small>`;
+
+const ICON = {
+  heart: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4h2c.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+  bubble: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c5 0 9 3.4 9 7.7S17 18.4 12 18.4c-.9 0-1.8-.1-2.6-.3L4.5 21l1.2-4.3C4 15.3 3 13.1 3 10.7 3 6.4 7 3 12 3z"/></svg>',
+  mark: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 2.5h12a1 1 0 0 1 1 1V22l-7-4.8L5 22V3.5a1 1 0 0 1 1-1z"/></svg>',
+  repost: '<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M17 2.5l3.5 3.5L17 9.5M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5L3.5 18 7 14.5M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5"/></svg>',
+  star: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>',
+};
+const CASSETTE = `<svg class="cass rv" style="--d:.2s" viewBox="0 0 400 262"><rect x="8" y="8" width="384" height="246" rx="22" fill="#fff3e3"/><rect x="40" y="30" width="320" height="140" rx="12" fill="#ff2e7e"/><rect x="40" y="132" width="320" height="13" fill="#ff7a1a"/><rect x="40" y="145" width="320" height="13" fill="#ffd23f"/><rect x="104" y="76" width="192" height="52" rx="26" fill="#14091f"/><g class="reel"><circle cx="150" cy="102" r="18" fill="#fff3e3"/><circle cx="150" cy="102" r="6" fill="#14091f"/><rect x="147" y="85" width="6" height="8" fill="#14091f"/><rect x="147" y="111" width="6" height="8" fill="#14091f"/></g><g class="reel"><circle cx="250" cy="102" r="18" fill="#fff3e3"/><circle cx="250" cy="102" r="6" fill="#14091f"/><rect x="247" y="85" width="6" height="8" fill="#14091f"/><rect x="247" y="111" width="6" height="8" fill="#14091f"/></g><path d="M86 254 L104 196 H296 L314 254 Z" fill="#e8dcc8"/></svg>`;
+
+function rollYear(y) {
+  return [...String(y)].map((ch, i) => {
+    const d = +ch, seq = [];
+    for (let k = 0; k <= 10 + d; k++) seq.push(k % 10);
+    return `<span class="roll"><span style="--to:calc(-${10 + d} * .82em);--d:${.5 + i * .18}s">${seq.map(x => `<b>${x}</b>`).join('')}</span></span>`;
+  }).join('');
+}
+function clockSVG(hours, peak) {
+  const max = Math.max(...hours, 1), cx = 110, cy = 110;
+  let bars = '';
+  hours.forEach((v, h) => {
+    const ang = (h + .5) / 24 * Math.PI * 2 - Math.PI / 2, r0 = 40, r1 = 40 + 8 + (v / max) * 52;
+    const x0 = cx + Math.cos(ang) * r0, y0 = cy + Math.sin(ang) * r0, x1 = cx + Math.cos(ang) * r1, y1 = cy + Math.sin(ang) * r1;
+    bars += `<line class="hb" style="--d:${.4 + h * .04}s" x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${h === peak ? '#c8f53a' : 'rgba(255,255,255,.55)'}" stroke-width="${h === peak ? 8 : 6}" stroke-linecap="round"/>`;
+  });
+  const lab = [0, 6, 12, 18].map(h => { const ang = h / 24 * Math.PI * 2 - Math.PI / 2; return `<text x="${(cx + Math.cos(ang) * 104).toFixed(1)}" y="${(cy + Math.sin(ang) * 104 + 4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="rgba(255,255,255,.7)">${h}h</text>`; }).join('');
+  return `<svg class="clock" viewBox="0 0 220 220"><circle cx="110" cy="110" r="34" fill="#14091f"/>${bars}${lab}<text x="110" y="117" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">${peak}h</text></svg>`;
+}
+const PEAK_TXT = h => h >= 5 && h < 10 ? 'Tu commences la journée par un petit tour sur ton fil, avant même le café.'
+  : h >= 10 && h < 14 ? "La pause déjeuner, c'est sacré. Et elle se passe sur Instagram."
+  : h >= 14 && h < 18 ? "L'après-midi, quand la concentration flanche, ton pouce prend le relais."
+  : h >= 18 && h < 22 ? 'Le soir venu, tu rattrapes tout ce que tu as manqué dans la journée.'
+  : "Quand la ville dort, ton fil s'allume.";
+
+function decoRings(c1 = '', c2 = '') {
+  return `<div class="deco"><span class="ring" style="width:90cqw;height:90cqw;right:-40cqw;top:-20cqw"></span><span class="ring" style="width:50cqw;height:50cqw;left:-22cqw;bottom:8cqh;animation-delay:-3s"></span>${c1 ? `<span class="disc" style="width:26cqw;height:26cqw;background:${c1};right:-11cqw;bottom:-7cqw"></span>` : ''}${c2 ? `<span class="disc" style="width:11cqw;height:11cqw;background:${c2};left:-4cqw;top:9cqh;animation-delay:-2s"></span>` : ''}<span class="grain"></span></div>`;
+}
+function floaters(chars, n = 10) {
+  let s = '<div class="deco floaters">';
+  for (let i = 0; i < n; i++) s += `<span style="left:${(i * 97) % 92}%;animation-duration:${6 + (i % 4) * 1.6}s;animation-delay:-${(i * 1.3) % 7}s;font-size:${5 + (i % 3) * 2.5}cqw">${chars[i % chars.length]}</span>`;
+  return s + '<span class="grain"></span></div>';
+}
+
+function buildSlides(S, D) {
+  const L = [], M = S.msg, has = k => D.demo || (D.seen[k] || 0) > 0;
+  const who = S.me.username ? '@' + S.me.username : (S.me.name || '');
+
+  /* 1. Intro */
+  L.push({ cls: 't-ink', dur: 6000, html: `${decoRings('#ff2e7e', '#c8f53a')}
+    <p class="k rv" style="text-align:center">On rembobine…</p>${CASSETTE}
+    <p class="big" style="text-align:center">${rollYear(S.Y)}</p>
+    <p class="p rv" style="--d:2.2s;text-align:center">${esc(who)}${S.partial ? ` · année en cours, jusqu'au ${dateFr(S.pEnd - 1)}` : ''}</p>` });
+
+  /* 2. Temps passé */
+  if (S.actions > 20) {
+    const films = S.hoursTotal / 2, tgv = S.hoursTotal / 3.2;
+    L.push({ cls: 't-orange', dur: 8500, html: `${decoRings('#ff2e7e', '#14091f')}
+      <p class="k rv">Chaque jour, en moyenne, tu as passé environ</p>
+      <p class="big rv" style="--d:.3s">${counter(S.minPerDay, 'data-f="hm"')}</p>
+      <p class="p rv" style="--d:1s">sur Instagram. Sur l'année, ça fait <b>${fmt(S.hoursTotal)} heures</b> : l'équivalent de <span class="hl">${fmt(films)} films</span> ou de ${fmt(tgv)} trajets Paris–Marseille en TGV.</p>
+      <p class="small rv" style="--d:1.6s">Estimation calculée à partir de tes traces (likes, messages, vues…). Instagram n'exporte pas le temps d'écran : la réalité est sans doute un peu au-dessus.</p>` });
+  }
+
+  /* 3. Heure de pointe */
+  if (S.actions > 20) {
+    L.push({ cls: 't-blue', dur: 8000, html: `${decoRings('', '#ff7a1a')}
+      <p class="k rv">Ton heure de pointe</p>
+      <h2 class="h rv" style="--d:.15s">${S.peakHour} h – ${(S.peakHour + 1) % 24} h</h2>
+      ${clockSVG(S.hours, S.peakHour)}
+      <p class="p rv" style="--d:1.6s">${PEAK_TXT(S.peakHour)} Ton jour préféré : <b>le ${JOURS[S.peakDay]}</b>.</p>` });
+  }
+
+  /* 4. Rythme de l'année */
+  if (S.actions > 20) {
+    const mx = Math.max(...S.months, 1);
+    const bars = S.months.map((v, i) => `<div><i class="${i === S.peakMonth ? 'top' : ''}" style="--h:${Math.max(3, v / mx * 100)}%;--d:${.3 + i * .06}s"></i><b>${MOIS_C[i]}</b></div>`).join('');
+    L.push({ cls: 't-lime', dur: 8500, html: `${decoRings('#2b50ff', '')}
+      <p class="k rv">Ton mois le plus intense</p>
+      <h2 class="h rv" style="--d:.15s">${MOIS[S.peakMonth][0].toUpperCase() + MOIS[S.peakMonth].slice(1)}</h2>
+      <div class="months">${bars}</div>
+      <div class="pair">
+        ${S.bestDay ? `<div class="card rv" style="--d:1.3s"><div class="v">${dateFr(S.bestDay.t)}</div><div class="l">ta journée record, avec ${fmt(S.bestDay.n)} actions</div></div>` : ''}
+        <div class="card rv" style="--d:1.5s"><div class="v">${counter(S.streak)} j</div><div class="l">ta plus longue série de jours d'affilée sur l'appli</div></div>
+      </div>` });
+  }
+
+  /* 5. Interactions */
+  const likes = S.n.likePost + S.n.likeComment;
+  if (likes + S.n.comment + S.n.save + S.n.repost > 0) {
+    const q = [
+      [ICON.heart, likes, 'likes donnés', S.n.likeComment ? `dont ${fmt(S.n.likeComment)} sur des commentaires` : ''],
+      [ICON.bubble, S.n.comment, 'commentaires écrits', ''],
+      [ICON.mark, S.n.save, 'publications enregistrées', ''],
+      has('repost') ? [ICON.repost, S.n.repost, 'republications', ''] : [ICON.star, S.n.storyLike, 'stories likées', ''],
+    ];
+    L.push({ cls: 't-pink', dur: 8500, html: `${floaters(['♥', '♥', '✦', '♥'], 12)}
+      <p class="k rv">Ton pouce a bien travaillé</p>
+      <h2 class="h s rv" style="--d:.1s">${likes / S.days >= 1 ? fmt1(likes / S.days) + ' likes par jour, en moyenne.' : fmt(likes) + ' likes cette année.'}</h2>
+      <div class="quad">${q.map((x, i) => `<div class="card pop" style="--d:${.5 + i * .25}s">${x[0]}<div class="v">${counter(x[1])}</div><div class="l">${x[2]}${x[3] ? `<br><span style="opacity:.75">${x[3]}</span>` : ''}</div></div>`).join('')}</div>
+      ${S.n.storyLike && has('repost') ? `<p class="small rv" style="--d:1.8s">Et ${fmt(S.n.storyLike)} stories likées, ${fmt(S.n.storyInteract)} réponses à des sondages, quiz et curseurs.</p>` : ''}` });
+  }
+
+  /* 6. Ce que tu regardes et ce que tu crées */
+  const tiles = [];
+  if (S.reelsPerDay) tiles.push(`<div class="card wide pop" style="--d:.4s"><div class="v">${counter(S.reelsPerDay, S.reelsPerDay < 10 ? 'data-dec="1"' : '')} <span style="font-size:.5em">reels/jour</span></div><div class="l">vus en moyenne, sur les ${S.viewDays} jours que couvre ton historique de vues</div></div>`);
+  else if (M.reelsSent) tiles.push(`<div class="card wide pop" style="--d:.4s"><div class="v">${fmt1(M.reelsSent / S.days)} <span style="font-size:.5em">reels/jour</span></div><div class="l">envoyés en message (ton historique de vues ne couvre pas cette année)</div></div>`);
+  const T = [['story', 'stories publiées'], ['post', 'publications'], ['reel', 'reels publiés'], ['note', 'notes'], ['instant', 'instants partagés']];
+  let i = 0;
+  for (const [k, l] of T) if (has(k) || S.n[k]) tiles.push(`<div class="card pop" style="--d:${.6 + (i++) * .18}s"><div class="v">${counter(S.n[k])}</div><div class="l">${l}<br><span style="opacity:.75">${freq(S.n[k], S.days)}</span></div></div>`);
+  if (tiles.length >= 2) {
+    L.push({ cls: 't-teal', dur: 8500, html: `${decoRings('#c8f53a', '#ff7a1a')}
+      <p class="k rv">Ce que tu regardes, ce que tu crées</p>
+      <h2 class="h s rv" style="--d:.1s">Ton année, en un coup d'œil.</h2>
+      <div class="tiles">${tiles.join('')}</div>` });
+  }
+
+  /* 7. Podium des créateurs */
+  if (S.creators.length >= 3) {
+    const c = S.creators, unit = S.creatorMode === 'vues' ? 'vues' : 'interactions';
+    const col = (p, cls, h, d, bg) => p ? `<div class="pc ${cls}"><div class="who" style="--d2:${d + .8}s">${avatar(p.name)}<div class="nm">${esc(disp(p.name))}</div><div class="sc">${fmt(p.v)} ${unit}</div></div><div class="blk" style="--h:${h}%;--d:${d}s;background:${bg}">${cls.slice(1)}</div></div>` : '<div></div>';
+    L.push({ cls: 't-ink', dur: 10500, confetti: 2300, html: `<div class="deco"><span class="spot" style="left:-6cqw"></span><span class="spot" style="right:-6cqw;animation-delay:-2s"></span><span class="grain"></span></div>
+      <p class="k rv">${S.creatorMode === 'vues' ? 'Les comptes que tu as le plus regardés' : 'Les comptes avec qui tu as le plus interagi'}</p>
+      <h2 class="h s rv" style="--d:.1s">Ton podium ${S.Y}</h2>
+      <div class="pod">${col(c[1], 'p2', 42, .7, '#fff3e3')}${col(c[0], 'p1', 60, 1.1, '#c8f53a')}${col(c[2], 'p3', 30, .35, '#ff7a1a')}</div>
+      <div class="rows">${c.slice(3).map((p, j) => `<div class="row rv" style="--d:${2.4 + j * .2}s"><span class="rk">${j + 4}</span>${avatar(p.name)}<span class="nm">${esc(disp(p.name))}</span><span class="sc">${fmt(p.v)} ${unit}</span></div>`).join('')}</div>
+      <p class="small rv" style="--d:2.9s">${S.creatorMode === 'vues' ? `D'après ton historique de vues (${S.viewDays || '?'} jours disponibles).` : 'Likes, stories likées, enregistrements, commentaires et reels partagés.'}</p>` });
+  }
+
+  /* 8. Messages : vue d'ensemble */
+  if (M.sent + M.recv > 0) {
+    const cards = [];
+    if (M.audio) cards.push(`<div class="card rv" style="--d:1.5s"><div class="v">${counter(M.audio)}</div><div class="l">messages vocaux envoyés</div></div>`);
+    if (M.photos) cards.push(`<div class="card rv" style="--d:1.7s"><div class="v">${counter(M.photos)}</div><div class="l">photos et vidéos envoyées</div></div>`);
+    if (M.callS > 60) cards.push(`<div class="card rv" style="--d:1.9s"><div class="v">${fmt(M.callS / 60)} min</div><div class="l">passées en appel</div></div>`);
+    if (M.first) cards.push(`<div class="card rv" style="--d:2.1s"><div class="v" style="font-size:5.4cqw;line-height:1.1">${esc(M.first.to)}</div><div class="l">premier message de l'année, le ${dateFr(M.first.t)}</div></div>`);
+    L.push({ cls: 't-cream', dur: 9000, html: `${floaters(['💬', '✉', '💬', '…'], 9)}
+      <p class="k rv">Dans tes messages privés, tu as envoyé</p>
+      <p class="mid rv" style="--d:.3s">${counter(M.sent)}</p>
+      <p class="p rv" style="--d:.8s">messages, et tu en as reçu <b>${fmt(M.recv)}</b>. Avec <span class="hl">${fmt(M.people)} personnes</span>${M.groups ? ` et dans ${fmt(M.groups)} groupe${M.groups > 1 ? 's' : ''}` : ''}.</p>
+      <div class="pair">${cards.slice(0, 4).join('')}</div>` });
+  }
+
+  /* 9. Top 5 conversations */
+  if (M.top.length) {
+    const mx = M.top[0].s + M.top[0].r;
+    L.push({ cls: 't-orange', dur: 10000, html: `${decoRings('#14091f', '#fff3e3')}
+      <p class="k rv">Les personnes avec qui tu as le plus parlé</p>
+      <h2 class="h s rv" style="--d:.1s">Ton top ${M.top.length}</h2>
+      <div class="chat">${M.top.map((p, j) => { const t = p.s + p.r; return `<div class="bub ${j ? '' : 'first'} pop" style="--d:${.5 + (M.top.length - 1 - j) * .3}s;width:${Math.max(70, t / mx * 100)}%">${avatar(p.label)}<div class="tx"><div class="nm">${esc(p.label)}</div><div class="sp"><i style="width:${p.s / t * 100}%;background:#ff2e7e"></i><i style="width:${p.r / t * 100}%;background:#2b50ff"></i></div></div><div class="ct">${counter(t)}</div></div>`; }).join('')}</div>
+      <div class="legend rv" style="--d:2.2s"><span><i style="background:#ff2e7e"></i>toi</span><span><i style="background:#2b50ff"></i>eux</span></div>
+      ${M.topGroup ? `<p class="small rv" style="--d:2.4s">Groupe le plus bavard : « ${esc(M.topGroup.label)} », ${fmt(M.topGroup.s + M.topGroup.r)} messages.</p>` : ''}` });
+  }
+
+  /* 10. Reels échangés */
+  if (M.reelTop.length) {
+    L.push({ cls: 't-blue', dur: 9500, html: `${floaters(['▶', '🎞', '▶', '✦'], 10)}
+      <p class="k rv">Tes partenaires de reels</p>
+      <h2 class="h s rv" style="--d:.1s">${fmt(M.reelsSent + M.reelsRecv)} reels échangés en message</h2>
+      <div class="rows">${M.reelTop.map((p, j) => `<div class="row pop" style="--d:${.6 + j * .22}s"><span class="rk">${j + 1}</span>${avatar(p.label)}<span class="nm">${esc(p.label)}</span><span class="sc">${fmt(p.rs)} envoyés · ${fmt(p.rr)} reçus</span></div>`).join('')}</div>
+      ${S.topShared ? `<p class="p rv" style="--d:2s">Le compte que tu partages le plus : <span class="hl">${esc(disp(S.topShared.name))}</span>, ${fmt(S.topShared.v)} fois.</p>` : ''}` });
+  }
+
+  /* 11. Communauté */
+  const F = S.fol;
+  if (F.followers || F.following) {
+    const sats = [['28%', '7%', '#ff2e7e', '6cqw', '14s'], ['14%', '4%', '#2b50ff', '4cqw', '22s'], ['0%', '2%', '#14091f', '5cqw', '30s']];
+    const dots = sats.map((s, j) => `<div class="sat" style="--sp:${s[4]};animation-delay:-${j * 3}s">${[0, 1, 2].map(k => `<b style="transform:rotate(${k * 120 + j * 40}deg)"><i style="--r:${s[1]};--s:${s[3]};--c:${s[2]}"></i></b>`).join('')}</div>`).join('');
+    const cards = [];
+    if (F.gained) cards.push(`<div class="card rv" style="--d:1.2s"><div class="v">+${counter(F.gained)}</div><div class="l">abonnés gagnés en ${S.Y}, toujours là aujourd'hui</div></div>`);
+    if (F.followed) cards.push(`<div class="card rv" style="--d:1.4s"><div class="v">${counter(F.followed)}</div><div class="l">comptes que tu as commencé à suivre</div></div>`);
+    if (F.mutual) cards.push(`<div class="card rv" style="--d:1.6s"><div class="v">${counter(F.mutual)}</div><div class="l">abonnements réciproques</div></div>`);
+    if (F.oldest) cards.push(`<div class="card rv" style="--d:1.8s"><div class="v" style="font-size:5.4cqw;line-height:1.1">${esc(disp(F.oldest.w))}</div><div class="l">ton plus ancien abonné, là depuis ${new Date(F.oldest.t).getFullYear()}</div></div>`);
+    L.push({ cls: 't-lime', dur: 9500, html: `<div class="deco"><span class="grain"></span></div>
+      <p class="k rv">Ta communauté aujourd'hui</p>
+      <h2 class="h s rv" style="--d:.1s">${fmt(F.followers)} abonnés · ${fmt(F.following)} abonnements</h2>
+      <div class="orbit rv" style="--d:.3s"><span class="lane" style="inset:7%"></span><span class="lane" style="inset:21%"></span>${dots}<div class="core">toi</div></div>
+      <div class="pair">${cards.slice(0, 4).join('')}</div>` });
+  }
+
+  /* 12. En vrac : emojis, recherches, sujets */
+  const bits = [];
+  if (M.emoji.length >= 3) bits.push(`<p class="k rv" style="--d:.2s">Tes emojis signature</p><div class="emo">${M.emoji.slice(0, 4).map((e, j) => `<span style="--d:${.4 + j * .2}s">${esc(e[0])}</span>`).join('')}</div><p class="small rv" style="--d:1.2s">${esc(M.emoji[0][0])} envoyé ${fmt(M.emoji[0][1])} fois.</p>`);
+  if (S.searches.top.length) bits.push(`<p class="k rv" style="--d:1.4s">Ce que tu as le plus cherché</p><div class="rows">${S.searches.top.map((s, j) => `<div class="row rv" style="--d:${1.6 + j * .15}s;background:rgba(20,9,31,.08)"><span class="rk">${j + 1}</span><span class="nm">${esc(s.name)}</span><span class="sc">${fmt(s.v)}×</span></div>`).join('')}</div>`);
+  if (S.topics.length >= 3) bits.push(`<p class="k rv" style="--d:2.2s">Instagram pense que tu aimes</p><div class="tags">${S.topics.slice(0, 6).map((t, j) => `<span class="pop" style="--d:${2.4 + j * .12}s">${esc(t)}</span>`).join('')}</div>`);
+  if (bits.length) L.push({ cls: 't-sun', dur: 9000, html: `${decoRings('#ff2e7e', '#2b50ff')}<h2 class="h s rv">Et aussi…</h2>${bits.join('')}` });
+
+  /* 13. Archétype */
+  const A = ARCH[S.arch];
+  L.push({ cls: 't-red', dur: 8000, html: `${decoRings('#ffd23f', '#14091f')}
+    <p class="k rv" style="text-align:center">Ton profil Instagram ${S.Y}</p>
+    <div class="badge">${A.i}</div>
+    <p class="arch" style="text-align:center" data-scramble="${esc(A.n)}">${esc(A.n)}</p>
+    <p class="p rv" style="--d:1.6s;text-align:center">${A.d}</p>` });
+
+  /* 14. Récapitulatif */
+  L.push({ cls: 't-ink', dur: 0, recap: true, html: recapHTML(S, false) });
+  return L;
+}
+
+function recapHTML(S, hide) {
+  const M = S.msg, A = ARCH[S.arch];
+  const top = M.top[0] ? (hide ? 'Ton n°1 🤫' : M.top[0].label) : '—';
+  const cr = S.creators[0] ? disp(S.creators[0].name) : '—';
+  const cells = [
+    [S.actions > 20 ? hm(S.minPerDay).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') + ' / jour' : '—', 'temps estimé'],
+    [S.actions > 20 ? `${S.peakHour} h` : '—', 'heure de pointe'],
+    [fmt(S.n.likePost + S.n.likeComment), 'likes donnés'],
+    [fmt(M.sent), 'messages envoyés'],
+    [top, 'conversation n°1'],
+    [cr, 'créateur n°1'],
+    [`${S.streak} jours`, 'plus longue série'],
+    [A.n, 'ton profil'],
+  ];
+  return `<div class="deco"><span class="ring" style="width:80cqw;height:80cqw;left:-30cqw;top:-10cqw;color:#ff2e7e;opacity:.35"></span><span class="grain"></span></div>
+    <div class="recap rv">
+      <div class="yr2"><b>${S.Y}</b><span>rembobiné</span></div>
+      <div class="rg">${cells.map(c => `<div><b>${esc(c[0])}</b><span>${c[1]}</span></div>`).join('')}</div>
+    </div>
+    <div class="acts rv" style="--d:.4s">
+      <button class="pri" data-act="png">Télécharger l'image</button>
+      ${navigator.canShare ? '<button data-act="share">Partager</button>' : ''}
+      <button data-act="replay">Rejouer</button>
+      <button data-act="years">Autre année</button>
+      <label><input type="checkbox" data-act="hide" ${hide ? 'checked' : ''}> Masquer les noms</label>
+    </div>`;
+}
+
+/* --- image de partage (dessinée à la main sur un canevas, rien n'est envoyé) --- */
+function recapCanvas(S, hide) {
+  const W = 1080, H = 1920, c = document.createElement('canvas'), x = c.getContext('2d');
+  c.width = W; c.height = H;
+  const sans = getComputedStyle(document.body).fontFamily, serif = '"Iowan Old Style",Palatino,Georgia,serif';
+  x.fillStyle = '#14091f'; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(255,46,126,.45)'; x.lineWidth = 34; x.beginPath(); x.arc(120, 360, 420, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = '#c8f53a'; x.beginPath(); x.arc(930, 1700, 150, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#fff3e3';
+  x.font = `italic 54px ${serif}`; x.fillText('ma face A', 90, 190);
+  x.font = `900 260px ${sans}`; x.fillText(String(S.Y), 80, 430);
+  x.font = `italic 64px ${serif}`; x.fillText('rembobiné', 90, 520);
+  const M = S.msg, A = ARCH[S.arch];
+  const rows = [
+    [S.actions > 20 ? hm(S.minPerDay).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') + ' / jour' : '—', 'temps estimé sur Instagram'],
+    [S.actions > 20 ? `${S.peakHour} h` : '—', 'heure de pointe'],
+    [fmt(S.n.likePost + S.n.likeComment), 'likes donnés'],
+    [fmt(M.sent), 'messages envoyés'],
+    [M.top[0] ? (hide ? '🤫' : M.top[0].label) : '—', 'conversation n°1'],
+    [S.creators[0] ? disp(S.creators[0].name) : '—', 'créateur n°1'],
+    [A.n, 'mon profil de l\'année'],
+  ];
+  let y = 690;
+  for (const [v, l] of rows) {
+    x.fillStyle = '#fff3e3'; x.font = `900 76px ${sans}`;
+    let t = v; while (x.measureText(t).width > 900 && t.length > 3) t = t.slice(0, -2) + '…';
+    x.fillText(t, 90, y);
+    x.fillStyle = 'rgba(255,243,227,.6)'; x.font = `600 36px ${sans}`; x.fillText(l, 92, y + 50);
+    y += 160;
+  }
+  x.fillStyle = '#14091f'; x.font = `900 40px ${sans}`; x.fillText('Rembobine', 836, 1712);
+  return c;
+}
+
+function confetti(frame, ms = 2600) {
+  const cv = document.createElement('canvas'); cv.className = 'confetti'; frame.appendChild(cv);
+  const r = frame.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  cv.width = r.width * dpr; cv.height = r.height * dpr;
+  const g = cv.getContext('2d'); g.scale(dpr, dpr);
+  const cols = ['#ff2e7e', '#ff7a1a', '#c8f53a', '#2b50ff', '#ffd23f', '#fff3e3'];
+  const P = Array.from({ length: 140 }, () => ({ x: r.width / 2, y: r.height * .45, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 4, s: 4 + Math.random() * 6, a: Math.random() * 6, va: (Math.random() - .5) * .4, c: cols[Math.floor(Math.random() * cols.length)] }));
+  const t0 = performance.now();
+  (function step(now) {
+    const k = now - t0; g.clearRect(0, 0, r.width, r.height);
+    for (const p of P) { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.globalAlpha = Math.max(0, 1 - k / ms); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore(); }
+    if (k < ms && cv.isConnected) requestAnimationFrame(step); else cv.remove();
+  })(t0);
+}
+/* =========================================================
+   APPLICATION : navigation, import, choix de l'année, lecteur
+   Toutes les données restent dans la variable STATE, en mémoire.
+   ========================================================= */
+const STATE = { D: null };
+function show(id) {
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === id));
+  if (id !== 'v-player') { stopPlayer(); window.scrollTo(0, 0); }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(b.dataset.go); });
+
+/* ---------- Import ---------- */
+const prog = $('#prog'), progBar = $('#progBar'), progTxt = $('#progTxt'), errBox = $('#err');
+const setProg = (k, t) => { prog.classList.add('on'); progBar.style.width = Math.round(k * 100) + '%'; progTxt.textContent = t; };
+const fail = m => { prog.classList.remove('on'); errBox.textContent = m; errBox.classList.add('on'); };
+const keepFile = n => /\.(zip|json|html?)$/i.test(n);
+
+async function handleFiles(items) {
+  errBox.classList.remove('on');
+  items = items.filter(x => keepFile(x.file.name));
+  if (!items.length) return fail("Aucun fichier .zip ou .json trouvé. Dépose le fichier .zip envoyé par Instagram.");
+  try {
+    const entries = [];
+    for (const it of items) {
+      if (/\.zip$/i.test(it.file.name)) {
+        if (!canInflate()) return fail("Ton navigateur ne sait pas ouvrir les .zip. Mets-le à jour, ou décompresse le fichier puis choisis le dossier.");
+        setProg(.02, `Ouverture de ${it.file.name}…`);
+        for (const e of await ZIP.list(it.file)) entries.push({ path: e.name, read: () => ZIP.text(e) });
+      } else entries.push({ path: it.path || it.file.name, read: () => it.file.text() });
+    }
+    setProg(.05, 'Lecture de ton historique…');
+    const D = await parseExport(entries, k => setProg(.05 + k * .95, `Analyse de ton historique… ${Math.round(k * 100)} %`));
+    if (D.htmlOnly) return fail("Ton export est au format HTML. Rembobine a besoin du format JSON : refais une demande d'export en choisissant « JSON » dans Format.");
+    if (!yearsSummary(D).length) return fail("Rembobine n'a trouvé aucune activité Instagram dans ce fichier. Vérifie qu'il s'agit bien de l'export Instagram (et pas Facebook), au format JSON.");
+    STATE.D = D;
+    prog.classList.remove('on');
+    showYears();
+  } catch (e) {
+    fail('Impossible de lire ce fichier : ' + (e && e.message ? e.message : 'erreur inconnue') + '. Si le téléchargement a été interrompu, retélécharge-le depuis Instagram.');
+  }
+}
+$('#fileIn').addEventListener('change', e => handleFiles([...e.target.files].map(f => ({ file: f, path: f.name }))));
+$('#dirIn').addEventListener('change', e => handleFiles([...e.target.files].map(f => ({ file: f, path: f.webkitRelativePath || f.name }))));
+const drop = $('#drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'dragend'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
+drop.addEventListener('drop', async e => {
+  e.preventDefault(); drop.classList.remove('over');
+  const out = [], ents = [...(e.dataTransfer.items || [])].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
+  if (ents.length) { setProg(0, 'Inventaire des fichiers…'); for (const en of ents) await walk(en, '', out); }
+  else for (const f of e.dataTransfer.files) out.push({ file: f, path: f.name });
+  handleFiles(out);
+});
+async function walk(en, base, out) {
+  if (en.isFile) { if (keepFile(en.name)) out.push({ file: await new Promise((r, j) => en.file(r, j)), path: base + en.name }); }
+  else if (en.isDirectory) {
+    const rd = en.createReader(); let batch;
+    do { batch = await new Promise((r, j) => rd.readEntries(r, j)); for (const c of batch) await walk(c, base + en.name + '/', out); } while (batch.length);
+  }
+}
+
+/* ---------- Choix de l'année ---------- */
+const LABELS = { thread: 'conversations', likePost: 'likes', likeComment: 'likes de commentaires', storyLike: 'stories likées', storyInteract: 'réponses aux stories', save: 'enregistrements', comment: 'commentaires', viewVideo: 'vidéos vues', viewPost: 'publications vues', repost: 'republications', instant: 'instants', note: 'notes', post: 'publications', story: 'stories', reel: 'reels', follower: 'abonnés', follow: 'abonnements', unfollowed: 'désabonnements', closeFriend: 'amis proches', search: 'recherches', topics: 'sujets', signup: 'date de création', me: 'profil', login: 'connexions' };
+const IMPORTANT = ['thread', 'likePost', 'comment', 'save', 'story', 'viewVideo', 'follower', 'note', 'instant', 'repost', 'signup'];
+function showYears() {
+  const D = STATE.D, ys = yearsSummary(D), cy = new Date().getFullYear();
+  const nm = D.me.name || (D.me.username ? '@' + D.me.username : '');
+  $('#hello').textContent = D.demo ? 'Mode démo : toutes ces données sont inventées.' : `Bonjour${nm ? ' ' + nm : ''}.${D.me.created ? ` Compte créé en ${new Date(D.me.created).getFullYear()}.` : ''}`;
+  $('#years').innerHTML = ys.map(o => { const mx = Math.max(...o.months, 1); return `<button class="yr ${o.y === cy ? 'cur' : ''}" data-y="${o.y}" ${o.total ? '' : 'disabled'}><div class="y">${o.y}</div><div class="c">${o.total ? fmt(o.total) + ' traces d\'activité' : 'aucune activité'}</div><div class="sp">${o.months.map(v => `<i style="height:${Math.max(4, v / mx * 100)}%"></i>`).join('')}</div></button>`; }).join('');
+  const cnt = k => k === 'topics' ? D.topics.length : k === 'thread' ? D.threads.length : (D.ev[k] ? D.ev[k].length : (D.seen[k] || 0));
+  const keys = [...new Set([...IMPORTANT, ...Object.keys(D.seen)])].filter(k => LABELS[k]);
+  $('#chips').innerHTML = keys.map(k => { const n = D.demo ? cnt(k) : (D.seen[k] ? cnt(k) : 0); return `<span class="chip ${n ? '' : 'off'}">${n ? fmt(n) + ' ' : ''}${LABELS[k]}${n ? '' : ' : absent'}</span>`; }).join('');
+  $('#unk').innerHTML = D.unknown.length ? `<p class="small" style="margin:14px 0 0">${D.unknown.length} autres fichiers non utilisés (seuls leurs noms sont listés, pour t'aider à signaler un format inattendu) :</p><ul class="files">${D.unknown.slice(0, 300).map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : '';
+  show('v-years');
+}
+$('#years').addEventListener('click', e => { const b = e.target.closest('.yr'); if (b && !b.disabled) openPlayer(+b.dataset.y); });
+function wipe() {
+  STATE.D = null; P.list = []; P.S = null;
+  $('#slides').innerHTML = ''; $('#years').innerHTML = ''; $('#chips').innerHTML = ''; $('#unk').innerHTML = '';
+  $('#fileIn').value = ''; $('#dirIn').value = ''; prog.classList.remove('on'); errBox.classList.remove('on');
+  show('v-home');
+}
+$('#wipe1').addEventListener('click', wipe);
+$('#wipe2').addEventListener('click', wipe);
+const startDemo = () => { STATE.D = makeDemo(); showYears(); };
+$('#demoBtn').addEventListener('click', startDemo);
+$('#demoBtn2').addEventListener('click', startDemo);
+
+/* ---------- Lecteur de diapos ---------- */
+const P = { list: [], i: 0, start: 0, el: 0, paused: false, raf: 0, timers: [], S: null, hide: false };
+const frame = $('#frame'), slidesBox = $('#slides'), barsBox = $('#bars');
+function openPlayer(y) {
+  const S = computeYear(STATE.D, y);
+  P.S = S; P.hide = false; P.list = buildSlides(S, STATE.D);
+  slidesBox.innerHTML = P.list.map((s, i) => `<section class="slide ${s.cls}" data-i="${i}"></section>`).join('');
+  barsBox.innerHTML = P.list.map(() => '<i><b></b></i>').join('');
+  show('v-player');
+  P.paused = false; frame.classList.remove('paused');
+  go(0);
+  cancelAnimationFrame(P.raf); P.raf = requestAnimationFrame(tick);
+}
+function stopPlayer() { cancelAnimationFrame(P.raf); P.timers.forEach(clearTimeout); P.timers = []; }
+function go(i) {
+  if (i < 0) i = 0;
+  if (i >= P.list.length) return;
+  P.timers.forEach(clearTimeout); P.timers = [];
+  if (P.paused) setPause(false);
+  $$('canvas.confetti', frame).forEach(c => c.remove());
+  P.i = i; P.el = 0; P.start = performance.now();
+  const els = $$('.slide', slidesBox), s = P.list[i], el = els[i];
+  els.forEach((x, j) => { x.classList.toggle('act', j === i); if (j !== i) P.timers.push(setTimeout(() => { if (!x.classList.contains('act')) x.innerHTML = ''; }, 600)); });
+  el.innerHTML = s.recap ? recapHTML(P.S, P.hide) : s.html;
+  $$('i', barsBox).forEach((b, j) => { b.classList.toggle('done', j < i || (j === i && !s.dur)); b.firstChild.style.width = j < i || (j === i && !s.dur) ? '100%' : '0'; });
+  frame.classList.toggle('interactive', !!s.recap);
+  runCounters(el); runScramble(el);
+  if (s.confetti) P.timers.push(setTimeout(() => confetti(frame), s.confetti));
+}
+const next = () => { if (P.i < P.list.length - 1) go(P.i + 1); };
+const prev = () => go(P.i - 1);
+function tick(now) {
+  const s = P.list[P.i];
+  if (s && !P.paused && s.dur) {
+    const k = Math.min(1, (P.el + now - P.start) / s.dur);
+    const b = barsBox.children[P.i]; if (b) b.firstChild.style.width = k * 100 + '%';
+    if (k >= 1) next();
+  }
+  P.raf = requestAnimationFrame(tick);
+}
+function setPause(v) {
+  if (v === P.paused) return;
+  if (v) P.el += performance.now() - P.start; else P.start = performance.now();
+  P.paused = v; frame.classList.toggle('paused', v);
+  $('#pauseBtn').textContent = v ? '▶' : '❚❚';
+  $('#pauseBtn').setAttribute('aria-label', v ? 'Reprendre' : 'Pause');
+}
+function delayOf(n) { const h = n.closest('[style*="--d"]'); return h ? parseFloat(getComputedStyle(h).getPropertyValue('--d')) || 0 : 0; }
+function runCounters(el) {
+  $$('[data-count]', el).forEach(n => {
+    const v = +n.dataset.count, dec = +(n.dataset.dec || 0), f = n.dataset.f;
+    const nfd = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const out = x => f === 'hm' ? hm(x) : (dec ? nfd.format(x) : fmt(x));
+    n.innerHTML = out(0);
+    P.timers.push(setTimeout(() => {
+      const t0 = performance.now(), dur = 1500;
+      const step = now => { const k = Math.min(1, (now - t0) / dur); n.innerHTML = out(v * (1 - Math.pow(1 - k, 4))); if (k < 1 && n.isConnected) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }, delayOf(n) * 1000 + 150));
+  });
+}
+function runScramble(el) {
+  $$('[data-scramble]', el).forEach(n => {
+    const target = n.dataset.scramble, abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&@*';
+    n.textContent = target.replace(/\S/g, '·');
+    P.timers.push(setTimeout(() => {
+      let f = 0; const T = 26;
+      const id = setInterval(() => {
+        f++;
+        n.textContent = [...target].map((c, i) => c === ' ' || i < f / T * target.length ? c : abc[Math.floor(Math.random() * abc.length)]).join('');
+        if (f >= T || !n.isConnected) { clearInterval(id); n.textContent = target; }
+      }, 40);
+    }, 700));
+  });
+}
+/* commandes : appui court = avancer/reculer, appui long = pause */
+let holdT = 0, held = false;
+function bindTap(zone, fn) {
+  zone.addEventListener('pointerdown', () => { held = false; clearTimeout(holdT); holdT = setTimeout(() => { held = true; setPause(true); }, 230); });
+  zone.addEventListener('pointerup', () => { clearTimeout(holdT); if (held) setPause(false); else fn(); });
+  zone.addEventListener('pointerleave', () => { clearTimeout(holdT); if (held) { held = false; setPause(false); } });
+  zone.addEventListener('contextmenu', e => e.preventDefault());
+}
+bindTap($('#tapL'), prev); bindTap($('#tapR'), next);
+$('#pauseBtn').addEventListener('click', () => setPause(!P.paused));
+$('#closeBtn').addEventListener('click', () => showYears());
+document.addEventListener('keydown', e => {
+  if (!$('#v-player').classList.contains('on')) return;
+  if (e.key === 'ArrowRight' || (e.key === ' ' && !e.target.closest('button,input'))) { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft') prev();
+  else if (e.key === 'Escape') showYears();
+  else if (e.key === 'p' || e.key === 'P') setPause(!P.paused);
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && $('#v-player').classList.contains('on')) setPause(true); });
+
+/* actions du récapitulatif */
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; frame.appendChild(t); setTimeout(() => t.remove(), 3200); }
+slidesBox.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'replay') go(0);
+  else if (a === 'years') showYears();
+  else if (a === 'png' || a === 'share') {
+    const blob = await new Promise(r => recapCanvas(P.S, P.hide).toBlob(r, 'image/png'));
+    if (!blob) return toast("Impossible de créer l'image.");
+    const name = `rembobine-${P.S.Y}.png`;
+    if (a === 'share') {
+      const file = new File([blob], name, { type: 'image/png' });
+      try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: `Mon année ${P.S.Y}` }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
+      toast('Partage indisponible ici : utilise « Télécharger ».');
+      return;
+    }
+    const url = URL.createObjectURL(blob), link = document.createElement('a');
+    link.href = url; link.download = name; document.body.appendChild(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('Image créée sur ton appareil.');
+  }
+});
+slidesBox.addEventListener('change', e => {
+  if (e.target.matches('[data-act="hide"]')) { P.hide = e.target.checked; const el = $$('.slide', slidesBox)[P.i]; el.innerHTML = recapHTML(P.S, P.hide); }
+});
+})();
+</script>
+</body>
+</html>
